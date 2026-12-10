@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kural for the World</title>
+<meta name="claude:search" content="An interactive guide to the Thirukkural, the classical Tamil book of ethics, for people who do not read Tamil. Describe a life situation or decision and it finds a fitting Kural, shown on a palm-leaf manuscript strip in Tamil with transliteration, English translation and meaning, and explains the value it teaches. Also has browse by chapter, a quiz and a saved collection.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#7a1326">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500;600;700&family=Mukta+Malar:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool with a sense of occasion: calm, warm, reverent
+   IDEA an olai chuvadi, the Tamil palm-leaf manuscript: each Kural is a leaf strip with a string hole
+   PICTURE the answer leaf, large, under the question box; a tied bundle of leaves in the header band
+   COLOUR temple maroon band, palm-leaf ochre, lamp-black brown ink, kumkum red accent; white page
+   TYPE Noto Serif Tamil for Kurals and titles + Mukta Malar for text (both scripts)
+   LAYOUT header band with title and tabs; ask box then leaf full width; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d08);--ink:light-dark(#22160c,#f2e6d0);--muted:light-dark(#6a5643,#b8a68d);--line:light-dark(#eadfcd,#3a2b1e);--panel:light-dark(#fbf5ea,#1e150e);--band:light-dark(#7a1326,#4f0c19);--leaf:light-dark(#e6c071,#c99b4a);--leafd:light-dark(#c9974a,#9c7231);--lnk:#2a1708;--acc:light-dark(#c8102e,#ff6b7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Mukta Malar",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--band);color:#fff3e0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:center}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Noto Serif Tamil",serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.ta-sub{font:600 19px/1.4 "Noto Serif Tamil",serif;color:#f5c97a;margin:6px 0 10px}
+.lede{max-width:60ch;margin:0;color:#f3dcc7}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav a{color:#fff3e0;text-decoration:none;padding:9px 16px;border-radius:999px;border:1px solid #ffffff40;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+nav a[aria-current=page]{background:#f5c97a;color:#3b0912;border-color:#f5c97a}
+nav a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bundle{width:100%;height:auto}
+main .band{padding-top:28px}
+h2{font:600 clamp(24px,3vw,32px)/1.15 "Noto Serif Tamil",serif;margin:0 0 6px;letter-spacing:-.01em}
+h3{font:600 20px/1.3 "Noto Serif Tamil",serif;margin:0 0 6px}
+.muted{color:var(--muted)}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+label.big{display:block;font:600 21px/1.3 "Noto Serif Tamil",serif;margin-bottom:8px}
+textarea{width:100%;min-height:96px;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--leafd);background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button:hover{border-color:var(--leafd)}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-size:17px;padding:10px 24px}
+button.go:disabled{opacity:.6;cursor:wait}
+.chip{font-weight:500;font-size:15px;min-height:40px;padding:6px 14px}
+.ex{font-weight:400;font-size:15px;text-align:start;border-radius:12px;background:transparent}
+.lbl{font-size:14px;color:var(--muted);margin:14px 0 6px}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button.mic.rec{background:var(--acc);border-color:var(--acc);color:#fff}
+.tr{background:var(--panel);border-radius:10px;padding:8px 12px;margin:6px 0}
+.status{font-size:15px;color:var(--muted);min-height:1.6em;margin-top:8px}
+.leaf{position:relative;background:repeating-linear-gradient(180deg,#0000 0 7px,#7a4a1012 7px 8px),linear-gradient(180deg,#f3d58f,var(--leaf) 45%,var(--leafd));color:var(--lnk);border-radius:46px/50%;padding:clamp(22px,3vw,34px) clamp(28px,6vw,70px) clamp(22px,3vw,34px) clamp(54px,8vw,92px);box-shadow:inset 0 -6px 12px #6b3d0a40,inset 0 4px 6px #fff6,0 10px 0 -4px #00000014;margin:6px 0 14px}
+.leaf::before{content:"";position:absolute;left:clamp(22px,3.4vw,38px);top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px #0006,0 0 0 3px #a4732a}
+.leaf::after{content:"";position:absolute;left:clamp(28px,3.9vw,44px);top:0;bottom:50%;width:3px;background:var(--acc);opacity:.8;border-radius:2px}
+.leaf .ta{font:600 clamp(19px,2.6vw,27px)/1.6 "Noto Serif Tamil",serif;text-shadow:0 1px 0 #fff8,0 -1px 0 #5a32082e;margin:0}
+.leaf .num{position:absolute;right:clamp(20px,3vw,36px);top:12px;font:700 14px/1 "Mukta Malar",sans-serif;color:#6b3d0a}
+.card{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+.say{font-style:italic;font-size:18px;margin:0 0 8px}
+.trn{white-space:pre-line;margin:6px 0}
+.mean{font-size:18px;margin:6px 0}
+.ctx{font-size:15px;color:var(--muted)}
+.ctx b{color:var(--ink);font-weight:600}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.tamil{font-family:"Noto Serif Tamil",serif}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts button{font-size:15px;min-height:40px;padding:6px 14px}
+.guide{border-inline-start:4px solid var(--acc);padding:4px 0 4px 18px;margin:18px 0}
+.value{font:600 22px/1.35 "Noto Serif Tamil",serif;margin:0 0 8px}
+.by{font-size:13px;color:var(--muted);margin:0 0 6px}
+.advice{background:var(--panel);border-radius:12px;padding:12px 16px;margin-top:12px}
+.safety{background:light-dark(#fff1e6,#3a1d0d);border:1px solid var(--leafd);border-radius:12px;padding:12px 16px;margin:12px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.book{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
+.chs button{text-align:start;border-radius:12px;font-weight:500;font-size:15px;padding:8px 12px;line-height:1.35}
+.chs small{display:block;color:var(--muted);font-family:"Noto Serif Tamil",serif;font-size:13px}
+.q{font:600 21px/1.4 "Noto Serif Tamil",serif;margin:8px 0 14px}
+.opt{display:block;width:100%;text-align:start;border-radius:14px;padding:12px 16px;margin-bottom:10px;font-weight:400}
+.opt.ok{border-color:#2e8b57;background:light-dark(#e9f6ee,#123222)}
+.opt.no{border-color:var(--acc);background:light-dark(#fdecee,#3a1218)}
+.score{font-weight:700;color:var(--acc)}
+.empty{padding:24px;border:1.5px dashed var(--line);border-radius:16px;color:var(--muted)}
+.load{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}
+.load i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:inherit}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.leaf.new{animation:unroll .5s ease-out}@keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.bundle{display:none}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.leaf{border-radius:28px/40%}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hgrid">
+  <div>
+    <h1>Kural for the World</h1>
+    <p class="ta-sub">உலகுக்கு ஒரு குறள் · Thirukkural, 2,000 years of wisdom</p>
+    <p class="lede">Bring a real situation or a hard decision. Thiruvalluvar's 1,330 couplets, read in Tamil and understood in English, answer it.</p>
+    <nav aria-label="Sections">
+      <a href="#ask" data-v="ask">Ask Valluvar</a><a href="#browse" data-v="browse">Browse the book</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#saved" data-v="saved">My leaves <span id="savedN"></span></a>
+    </nav>
+  </div>
+  <svg class="bundle" viewBox="0 0 260 190" role="img" aria-label="A bundle of palm-leaf manuscripts tied with string">
+    <defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58f"/><stop offset="1" stop-color="#c9974a"/></linearGradient>
+    <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4b22"/><stop offset="1" stop-color="#5a2c10"/></linearGradient></defs>
+    <ellipse cx="130" cy="176" rx="118" ry="8" fill="#00000033"/>
+    <rect x="8" y="140" width="244" height="22" rx="11" fill="url(#wd)"/>
+    <g id="lv"><rect x="14" y="0" width="232" height="15" rx="7.5" fill="url(#lf)" stroke="#a8752e" stroke-width=".8"/></g>
+    <use href="#lv" y="124"/><use href="#lv" y="109" x="3"/><use href="#lv" y="94" x="-2"/><use href="#lv" y="79" x="4"/><use href="#lv" y="64" x="-1"/>
+    <rect x="8" y="40" width="244" height="22" rx="11" fill="url(#wd)"/>
+    <rect x="10" y="42" width="240" height="5" rx="2.5" fill="#ffffff22"/>
+    <path d="M62 30 V172 M198 30 V172" stroke="#e9d3a8" stroke-width="3"/>
+    <path d="M62 30 C 50 10, 30 18, 40 34 M62 30 C 80 8, 96 20, 80 34" fill="none" stroke="#e9d3a8" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="198" cy="34" r="6" fill="#c8102e"/>
+    <text x="130" y="57" text-anchor="middle" font-family="Noto Serif Tamil,serif" font-size="13" font-weight="700" fill="#f5c97a">திருக்குறள்</text>
+  </svg>
+</div></header>
+
+<main>
+<section class="band" id="v-ask"><div class="wrap">
+  <form class="ask" id="askForm">
+    <label class="big" for="sit">What situation are you facing?</label>
+    <textarea id="sit" placeholder="Describe it in your own words, in any language. For example: my colleague took credit for my work, should I complain to my manager or let it go?"></textarea>
+    <div class="row" style="margin-top:12px"><button class="go" id="askBtn" type="submit">Ask Valluvar</button><button type="button" class="mic" id="mic" hidden>🎤 Speak</button>
+      <label for="lang" class="muted" style="font-size:14px">Answer in</label>
+      <select id="lang"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="od">ଓଡ଼ିଆ</option></select>
+      <span class="muted" id="mode" style="font-size:14px"></span></div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <p class="lbl">Try a real dilemma</p>
+    <div class="row" id="examples"></div>
+    <p class="lbl">Or pick a theme</p>
+    <div class="row" id="themes"></div>
+  </form>
+  <div id="loadBox" style="margin-top:20px"><p class="muted" id="loadTxt">Opening the palm-leaf bundle…</p><div class="load"><i id="loadBar"></i></div></div>
+  <div id="answer" style="margin-top:26px"></div>
+</div></section>
+
+<section class="band" id="v-browse" hidden><div class="wrap">
+  <h2>The three books of the Kural</h2>
+  <p class="muted">133 chapters of 10 couplets each. Pick a chapter to read all of its leaves.</p>
+  <div id="books" class="grid3" style="margin-top:16px"></div>
+  <div id="chapter" style="margin-top:28px"></div>
+</div></section>
+
+<section class="band" id="v-quiz" hidden><div class="wrap" style="max-width:780px">
+  <h2>Which Kural fits?</h2>
+  <p class="muted">Read the situation, then choose the couplet Valluvar would offer. Score: <span class="score" id="score">0 / 0</span></p>
+  <div id="quiz"></div>
+</div></section>
+
+<section class="band" id="v-saved" hidden><div class="wrap">
+  <h2>My leaf collection</h2>
+  <p class="muted">Kurals you saved, kept in this browser.</p>
+  <div id="saved"></div>
+</div></section>
+
+<section class="band" id="v-kural" hidden><div class="wrap"><div id="one"></div><button type="button" onclick="history.back()">Back</button></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>The Thirukkural was composed by Thiruvalluvar around 2,000 years ago and has been translated into more than 40 languages. Text, transliteration and the Tamil commentary of Mu. Varadarasanar from the open <a href="https://github.com/tk120404/thirukkural">tk120404/thirukkural</a> dataset; English verse by G. U. Pope (1886). The Kurals are always shown exactly as written; only the "how it applies to you" notes are written by AI (Groq or Gemini). Voice and translation by Sarvam AI.</p>
+  <p>A LEADATHON 2026 prototype for problem statement TCH-05, Take Tamil to the World.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let K = [], CH = [], BOOKS = [], ai = false, voice = false, uid = 0;
+const LANG = () => $('#lang').value;
+const LCODE = { en: 'en-IN', ta: 'ta-IN', hi: 'hi-IN', te: 'te-IN', ml: 'ml-IN', kn: 'kn-IN', bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', pa: 'pa-IN', od: 'od-IN' };
+async function api(path, payload) {
+  const r = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || 'HTTP ' + r.status); e.status = r.status; throw e }
+  return j;
+}
+
+const THEMES = [
+  ['Anger', [31,16], 'Someone insulted you in front of others and you want to shout back.', 'angry anger rage temper furious insult shout mad'],
+  ['Revenge', [32,31], 'A person who hurt you has fallen into trouble and you could make it worse for them.', 'revenge hurt harm punish enemy wronged cheated'],
+  ['Patience', [16,63], 'You are waiting for results that are taking far longer than you hoped.', 'patience wait waiting slow tolerate forgive bear'],
+  ['Friendship', [79,80,81], 'You are deciding whether to trust a new friend with something important.', 'friend friends friendship trust loyal'],
+  ['False friends', [82,83,46], 'A friend is pleasant to your face but speaks badly about you behind your back.', 'betray betrayed backstab fake gossip bad company'],
+  ['Speaking well', [10,65,20], 'You need to give a teammate hard feedback without hurting them.', 'speak speech words talk feedback harsh rude say'],
+  ['Learning', [40,42,43], 'You are tired of studying and wonder if it is worth continuing.', 'study learn learning exam school college education read knowledge'],
+  ['Gratitude', [11], 'Someone helped you long ago in a small way and you have since become successful.', 'grateful gratitude thank help helped favour'],
+  ['Kindness', [25,23,9], 'A stranger asks you for help when you are busy.', 'kind kindness compassion help poor stranger charity give'],
+  ['Honesty', [30,29], 'Telling a small lie would get you out of trouble at work.', 'lie lying honest honesty truth cheat fraud'],
+  ['Envy', [17], 'Your friend got the promotion you wanted.', 'jealous envy envious compare promotion'],
+  ['Greed', [18,37], 'You could earn more by taking something that is not really yours.', 'greed greedy desire want money steal'],
+  ['Failure & hope', [63,62], 'Your startup or exam has failed and you feel like giving up.', 'fail failed failure lose lost give up quit hopeless sad'],
+  ['Hard work', [60,61,62], 'You keep putting off a task that matters to you.', 'lazy procrastinate effort work hard energy delay tired'],
+  ['Decisions', [47,49,48], 'You must decide quickly on a big change without full information.', 'decide decision choose choice should option plan risk'],
+  ['Right timing', [49,50], 'You have a great idea but the situation around you is not ready.', 'time timing when moment opportunity'],
+  ['Leadership', [39,55,51,52], 'You have just become the leader of a team that does not trust you yet.', 'lead leader leadership manage manager boss team govern'],
+  ['Choosing people', [51,52], 'You need to hire or pick someone for an important role.', 'hire select choose employee appoint team member'],
+  ['Wealth', [76,101], 'You have saved money and wonder how to use it well.', 'money wealth rich save savings earn spend'],
+  ['Poverty', [105,107], 'You are struggling financially and feel ashamed to ask for help.', 'poor poverty debt loan broke'],
+  ['Family', [5,103,7], 'Your family needs your time just when your career demands more.', 'family parents children home duty'],
+  ['Love', [8,109,127], 'You care for someone and wonder how to show it truly.', 'love lover partner relationship marriage care'],
+  ['Self-control', [13,37], 'You keep giving in to a habit you know harms you.', 'control habit addiction discipline restraint temptation'],
+  ['Mistakes', [44], 'You made a mistake that others have not noticed yet.', 'mistake fault error wrong correct'],
+  ['Humility', [98,100,13], 'Your success has made people praise you constantly.', 'proud pride ego humble humility praise arrogant'],
+];
+const EXAMPLES = [
+  'My colleague took credit for my work in a meeting. Should I complain to my manager or let it go?',
+  'I failed my entrance exam twice. My family wants me to quit and take a job. What should I do?',
+  'A close friend asked me to lend a large amount of money. I am not sure they will pay it back.',
+];
+
+const chapterOf = n => CH[Math.floor((n - 1) / 10)];
+const bookOf = c => BOOKS[c.b - 1];
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem('kftw-saved') || '[]') } catch (e) { saved = [] }
+const persist = () => { try { localStorage.setItem('kftw-saved', JSON.stringify(saved)) } catch (e) {} ; $('#savedN').textContent = saved.length ? '(' + saved.length + ')' : '' };
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800) };
+
+function leaf(k, big) {
+  return `<div class="leaf${big ? ' new' : ''}"><span class="num">Kural ${k.n}</span><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p></div>`;
+}
+function card(k, opts = {}) {
+  const c = chapterOf(k.n), b = bookOf(c), on = saved.includes(k.n);
+  return `<article class="card">${leaf(k, opts.big)}
+  <p class="say" lang="ta-Latn">${esc(k.t1)}<br>${esc(k.t2)}</p>
+  <p class="trn">${esc(k.c)}</p>
+  <p class="mean"><b>Meaning:</b> ${esc(k.x)}</p><div class="tr" id="tr-${k.n}-${uid++}" hidden></div>
+  <p class="ctx">Book <b>${esc(b.en)}</b> (<span class="tamil">${esc(b.ta)}</span>) · Chapter ${c.n}: <b>${esc(c.en)}</b> (<span class="tamil">${esc(c.ta)}</span>)</p>
+  <details><summary>Tamil commentary (Mu. Varadarasanar)</summary><p class="tamil" lang="ta">${esc(k.mv)}</p></details>
+  <div class="acts">
+    <button type="button" data-say="${k.n}" ${voice ? '' : 'hidden'}>🔊 Listen in Tamil</button>
+    <button type="button" data-tr="${k.n}" ${voice && LANG() !== 'en' ? '' : 'hidden'}>Translate meaning</button>
+    <button type="button" data-save="${k.n}">${on ? '★ Saved' : '☆ Save leaf'}</button>
+    <button type="button" data-copy="${k.n}">Copy to share</button>
+    <button type="button" data-open="${k.n}">Link</button>
+  </div></article>`;
+}
+
+// ---------- offline matching ----------
+const STOP = new Set('a an the i me my we our you your he she it they them to of in on for and or but is am are was were be been should would could can do does did have has had what how with at by this that so not no if about from as into too very just want need'.split(' '));
+const words = s => String(s).toLowerCase().match(/[a-z]+/g)?.filter(w => w.length > 2 && !STOP.has(w)) || [];
+function localMatch(q) {
+  const ws = words(q), chScore = {};
+  THEMES.forEach(([, chs, , keys]) => { const hit = ws.filter(w => keys.split(' ').some(k => k.startsWith(w) || w.startsWith(k))).length; if (hit) chs.forEach((c, i) => chScore[c] = (chScore[c] || 0) + hit * (3 - Math.min(i, 2))) });
+  const scored = K.map(k => {
+    const text = (k.x + ' ' + k.c).toLowerCase(); let s = (chScore[chapterOf(k.n).n] || 0) * 2;
+    ws.forEach(w => { if (text.includes(w)) s += 1.5 });
+    return [s, k];
+  }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
+  const out = [], used = new Set();
+  for (const [, k] of scored) { const c = chapterOf(k.n).n; if (out.length === 0 || !used.has(c) || out.length < 3 && scored.length < 6) { out.push(k); used.add(c) } if (out.length === 3) break }
+  return out;
+}
+
+// ---------- Ask Valluvar ----------
+const RISK = /suicid|kill myself|end my life|end it all|self.?harm|hurt myself|want to die|abuse[sd]?|beat(s|ing)? me|violence|threaten/i;
+function safetyNote() {
+  return `<div class="safety"><b>You don't have to face this alone.</b> If you are in danger or thinking of harming yourself, please talk to someone you trust now, or call a helpline. In India: Tele-MANAS <b>14416</b> (free, 24 hours) or emergency <b>112</b>.</div>`;
+}
+function renderAnswer(q, main, related, g) {
+  const c = chapterOf(main.n);
+  let h = `<h2>Valluvar's answer</h2><p class="muted">For: “${esc(q.length > 160 ? q.slice(0, 157) + '…' : q)}”</p>`;
+  if (RISK.test(q) || g?.safety) h += safetyNote();
+  h += card(main, { big: true });
+  if (g) {
+    h += `<div class="guide"><p class="by">Interpretation by AI (${esc(g.provider || "AI")}), based on the Kural above. The Kural itself is shown exactly as written.</p>
+      <p class="value">${esc(g.value)}</p><p>${esc(g.application)}</p>
+      <div class="advice"><b>What Valluvar would advise:</b> ${esc(g.advice)}</div>
+      ${g.reflect ? `<p style="margin-top:12px"><b>Reflect:</b> ${esc(g.reflect)}</p>` : ''}</div>`;
+  } else {
+    h += `<div class="guide"><p class="value">The value: ${esc(c.en)} <span class="tamil">(${esc(c.ta)})</span></p><p>Read the meaning above against your situation: what would someone who lives by this value do next? ${ai ? '' : 'Personal interpretation needs an internet connection.'}</p></div>`;
+  }
+  if (related.length) h += `<h3 style="margin-top:22px">Two more leaves for a wider view</h3>` + related.map(k => card(k)).join('');
+  $('#answer').innerHTML = h;
+  $('#answer').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+async function ask(q) {
+  q = q.trim(); if (!q || !K.length) return;
+  const btn = $('#askBtn'), st = $('#status'); btn.disabled = true;
+  try {
+    if (ai) {
+      st.textContent = 'Valluvar is turning the leaves…';
+      const g = await api('ask', { situation: q, lang: LANG() });
+      const rel = (g.related || []).map(n => K[n - 1]).filter(Boolean);
+      renderAnswer(q, K[g.primary - 1], rel, g);
+      st.textContent = '';
+      return;
+    }
+  } catch (e) {
+    st.textContent = e.status === 429 ? e.message + ' Showing the closest Kurals found offline.' : 'The AI could not answer just now, so here are the closest Kurals found offline.';
+  }
+  const m = localMatch(q);
+  if (!m.length) { $('#answer').innerHTML = `<div class="empty">No leaf matched those words. Try describing the feeling (angry, afraid, jealous) or pick a theme above.</div>`; btn.disabled = false; return }
+  renderAnswer(q, m[0], m.slice(1), null);
+  if (!ai) st.textContent = '';
+  btn.disabled = false;
+}
+$('#askForm').addEventListener('submit', e => { e.preventDefault(); ask($('#sit').value).finally(() => $('#askBtn').disabled = false) });
+$('#examples').innerHTML = EXAMPLES.map((x, i) => `<button type="button" class="ex" data-ex="${i}">${esc(x)}</button>`).join('');
+$('#themes').innerHTML = THEMES.map((t, i) => `<button type="button" class="chip" data-th="${i}">${esc(t[0])}</button>`).join('');
+const setMode = () => { $('#mode').textContent = ai ? '' : 'Offline mode: keyword matching' };
+
+// ---------- browse ----------
+function renderBooks() {
+  $('#books').innerHTML = BOOKS.map(b => `<div class="book"><h3>${esc(b.en)} <span class="tamil muted" style="font-size:16px">${esc(b.ta)}</span></h3><p class="muted" style="margin:0;font-size:14px">${CH.filter(c => c.b === b.n).length} chapters</p>
+    <div class="chs">${CH.filter(c => c.b === b.n).map(c => `<button type="button" data-ch="${c.n}">${c.n}. ${esc(c.en)}<small>${esc(c.ta)}</small></button>`).join('')}</div></div>`).join('');
+}
+function showChapter(n) {
+  const c = CH[n - 1];
+  $('#chapter').innerHTML = `<h2>Chapter ${c.n}: ${esc(c.en)}</h2><p class="muted"><span class="tamil">${esc(c.ta)}</span> · ${esc(c.tr)} · Kurals ${c.s}–${c.e}</p>` + K.slice(c.s - 1, c.e).map(k => card(k)).join('');
+  $('#chapter').scrollIntoView({ block: 'start' });
+}
+
+// ---------- quiz ----------
+let qs = { right: 0, total: 0 };
+function newQuestion() {
+  const t = THEMES[Math.floor(Math.random() * THEMES.length)];
+  const pickFrom = chs => { const c = CH[chs[Math.floor(Math.random() * chs.length)] - 1]; return K[c.s - 1 + Math.floor(Math.random() * 10)] };
+  const correct = pickFrom(t[1]);
+  const others = THEMES.filter(o => o !== t && !o[1].some(c => t[1].includes(c))).sort(() => Math.random() - .5).slice(0, 2).map(o => pickFrom(o[1]));
+  const opts = [correct, ...others].sort(() => Math.random() - .5);
+  $('#quiz').innerHTML = `<p class="q">${esc(t[2])}</p>` + opts.map(k => `<button type="button" class="opt" data-pick="${k.n}" data-right="${correct.n}"><span class="tamil" lang="ta">${esc(k.l1)} ${esc(k.l2)}</span><br><span class="muted">${esc(k.x)}</span></button>`).join('') + `<div id="qres"></div>`;
+}
+function pick(btn) {
+  if ($('#quiz').dataset.done === '1') return;
+  $('#quiz').dataset.done = '1';
+  const r = +btn.dataset.right, p = +btn.dataset.pick;
+  qs.total++; if (r === p) qs.right++;
+  $('#score').textContent = qs.right + ' / ' + qs.total;
+  document.querySelectorAll('.opt').forEach(b => { if (+b.dataset.pick === r) b.classList.add('ok'); else if (b === btn) b.classList.add('no') });
+  const c = chapterOf(r);
+  $('#qres').innerHTML = `<p><b>${r === p ? 'Right!' : 'Not quite.'}</b> Kural ${r} comes from the chapter <b>${esc(c.en)}</b> (<span class="tamil">${esc(c.ta)}</span>).</p><div class="row"><button class="go" type="button" id="nextQ">Next situation</button><button type="button" data-open="${r}">Read Kural ${r}</button></div>`;
+}
+
+// ---------- saved / single ----------
+function renderSaved() {
+  $('#saved').innerHTML = saved.length ? saved.map(n => card(K[n - 1])).join('') : `<div class="empty">No leaves yet. Use “☆ Save leaf” on any Kural to keep it here.</div>`;
+}
+
+// ---------- routing ----------
+const VIEWS = ['ask', 'browse', 'quiz', 'saved', 'kural'];
+function route() {
+  const h = location.hash.slice(1); let v = VIEWS.includes(h) ? h : 'ask', n = 0;
+  const m = h.match(/^kural-(\d{1,4})$/); if (m && +m[1] >= 1 && +m[1] <= 1330) { v = 'kural'; n = +m[1] }
+  VIEWS.forEach(x => $('#v-' + x).hidden = x !== v);
+  document.querySelectorAll('nav a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') });
+  if (!K.length) return;
+  if (v === 'kural') $('#one').innerHTML = card(K[n - 1], { big: true });
+  if (v === 'browse' && !$('#books').innerHTML) renderBooks();
+  if (v === 'quiz' && !$('#quiz').innerHTML) newQuestion();
+  if (v === 'saved') renderSaved();
+}
+addEventListener('hashchange', route);
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ex) { $('#sit').value = EXAMPLES[+b.dataset.ex]; ask($('#sit').value).finally(() => $('#askBtn').disabled = false) }
+  else if (b.dataset.th) { const t = THEMES[+b.dataset.th]; $('#sit').value = t[2]; ask(t[2]).finally(() => $('#askBtn').disabled = false) }
+  else if (b.dataset.ch) showChapter(+b.dataset.ch);
+  else if (b.dataset.pick) pick(b);
+  else if (b.id === 'nextQ') { $('#quiz').dataset.done = ''; newQuestion() }
+  else if (b.dataset.open) location.hash = 'kural-' + b.dataset.open;
+  else if (b.dataset.save) {
+    const n = +b.dataset.save, i = saved.indexOf(n);
+    if (i < 0) saved.unshift(n); else saved.splice(i, 1);
+    persist(); document.querySelectorAll(`[data-save="${n}"]`).forEach(x => x.textContent = i < 0 ? '★ Saved' : '☆ Save leaf');
+    if (!$('#v-saved').hidden) renderSaved();
+  } else if (b.dataset.copy) {
+    const k = K[+b.dataset.copy - 1], c = chapterOf(k.n);
+    const txt = `Thirukkural ${k.n} · ${c.en}\n${k.l1}\n${k.l2}\n\n${k.t1}\n${k.t2}\n\n${k.x}\n\nFound with Kural for the World`;
+    try { await navigator.clipboard.writeText(txt); toast('Copied, ready to share') } catch (err) { toast('Copy was blocked here') }
+  } else if (b.dataset.say && voice) {
+    const k = K[+b.dataset.say - 1], old = b.textContent; b.textContent = '… loading voice'; b.disabled = true;
+    try {
+      const a1 = await api('tts', { text: k.l1 + ' ' + k.l2, lang: 'ta-IN' });
+      b.textContent = '🔊 Playing'; await play(a1.audio);
+      const lc = LANG() === 'en' ? 'en-IN' : LCODE[LANG()];
+      const meaning = LANG() === 'en' ? k.x : (await api('translate', { text: k.x, target: lc })).text;
+      await play((await api('tts', { text: meaning, lang: lc })).audio);
+    } catch (err) { toast(err.message || 'Voice not available') } finally { b.textContent = old; b.disabled = false }
+  } else if (b.dataset.tr) {
+    const k = K[+b.dataset.tr - 1], box = b.closest('.card').querySelector('.tr');
+    b.disabled = true;
+    try { box.textContent = (await api('translate', { text: k.x, target: LCODE[LANG()] })).text; box.hidden = false } catch (err) { toast(err.message) } finally { b.disabled = false }
+  }
+});
+
+// ---------- load ----------
+async function load() {
+  const res = await fetch('kurals.json'); if (!res.ok) throw new Error('HTTP ' + res.status);
+  const reader = res.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; $('#loadTxt').textContent = 'Opening the palm-leaf bundle… ' + (got / 1048576).toFixed(1) + ' MB'; $('#loadBar').style.width = Math.min(98, got / 11300) + '%' }
+  const d = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  K = d.kurals; CH = d.chapters; BOOKS = d.books;
+  $('#loadBox').hidden = true;
+  const now = new Date(), day = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(2026, 0, 1)) / 864e5);
+  const today = K[((day % 1330) + 1330) % 1330];
+  $('#answer').innerHTML = `<h2>Today's leaf</h2><p class="muted">Kural of the day. Ask about your own situation above for a Kural chosen for you.</p>` + card(today);
+  persist(); setMode(); route();
+}
+load().catch(err => { $('#loadTxt').textContent = 'Could not open the Kural data (' + err.message + '). Please reload the page.' });
+route();
+// ---------- voice helpers ----------
+let player = null;
+function play(b64) {
+  return new Promise((ok, bad) => { if (player) player.pause(); player = new Audio('data:audio/wav;base64,' + b64); player.onended = ok; player.onerror = () => bad(new Error('Could not play audio')); player.play().catch(bad) });
+}
+function wav(samples, rate) {
+  const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, samples.length * 2, true);
+  samples.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 0x7fff, true));
+  return new Uint8Array(buf);
+}
+const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s) };
+let rec = null, recTimer = 0;
+async function toggleMic() {
+  const btn = $('#mic'), st = $('#status');
+  if (rec) { rec.stop(); return }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch (e) { toast('Microphone permission was not given'); return }
+  const chunks = []; rec = new MediaRecorder(stream);
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = async () => {
+    clearTimeout(recTimer); stream.getTracks().forEach(t => t.stop()); rec = null;
+    btn.classList.remove('rec'); btn.textContent = '🎤 Speak'; st.textContent = 'Listening to your words…';
+    try {
+      const raw = await new Blob(chunks).arrayBuffer();
+      const decoded = await new AudioContext().decodeAudioData(raw);
+      const off = new OfflineAudioContext(1, Math.ceil(decoded.duration * 16000), 16000);
+      const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
+      const pcm = (await off.startRendering()).getChannelData(0);
+      const r = await api('stt', { audio: b64(wav(pcm, 16000)) });
+      if (!r.text) throw new Error('Could not hear any words, please try again');
+      $('#sit').value = r.text; st.textContent = ''; ask(r.text).finally(() => $('#askBtn').disabled = false);
+    } catch (e) { st.textContent = e.message }
+  };
+  rec.start(); btn.classList.add('rec'); btn.textContent = '■ Stop'; st.textContent = 'Recording… speak your situation, then tap Stop (30 seconds max).';
+  recTimer = setTimeout(() => rec && rec.stop(), 30000);
+}
+$('#mic').addEventListener('click', toggleMic);
+$('#lang').addEventListener('change', () => { try { localStorage.setItem('kftw-lang', LANG()) } catch (e) {} ; document.querySelectorAll('[data-tr]').forEach(x => x.hidden = !(voice && LANG() !== 'en')) });
+try { const l = localStorage.getItem('kftw-lang'); if (l && LCODE[l]) $('#lang').value = l } catch (e) {}
+
+(async () => {
+  try {
+    const h = await (await fetch('/api/health')).json();
+    ai = !!(h.keys?.groq || h.keys?.gemini || h.mock); voice = !!(h.keys?.sarvam || h.mock);
+  } catch (e) { ai = voice = false }
+  setMode();
+  if (voice) { document.querySelectorAll('[data-say]').forEach(x => x.hidden = false); if (navigator.mediaDevices && window.MediaRecorder) $('#mic').hidden = false; $('#lang').dispatchEvent(new Event('change')) }
+})();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

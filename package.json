@@ -1,0 +1,9 @@
+{
+  "name": "kural-for-the-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Thirukkural life guidance for the world. LEADATHON 2026, TCH-05.",
+  "engines": { "node": ">=20" },
+  "scripts": { "dev": "node dev-server.js", "mock": "MOCK_AI=1 node dev-server.js" }
+}
