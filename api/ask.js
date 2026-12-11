@@ -36,6 +36,7 @@ Then write in simple, warm ${language}:
 - application: 3 to 4 sentences linking the Kural's meaning to their exact situation; do not quote or rewrite the Kural itself
 - advice: one or two concrete next steps
 - reflect: one short question for them to think about
+IMPORTANT: write value, application, advice and reflect entirely in ${language}${language === 'English' ? '' : ' (in its own script, not English)'}, even if the situation was written in another language.
 Reply with JSON only: {"primary":n,"related":[n,n],"value":"","application":"","advice":"","reflect":""}`);
     const g = r2.json;
     if (!ok(g.primary)) throw new Error('AI returned an invalid Kural number');
