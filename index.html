@@ -176,7 +176,8 @@ footer a{color:inherit}
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let K = [], CH = [], BOOKS = [], ai = false, voice = false, uid = 0;
+let K = [], CH = [], BOOKS = [], ai = false, voice = false, uid = 0, sarvamOK = true;
+const hasSpeech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 const LANG = () => $('#lang').value;
 const LCODE = { en: 'en-IN', ta: 'ta-IN', hi: 'hi-IN', te: 'te-IN', ml: 'ml-IN', kn: 'kn-IN', bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', pa: 'pa-IN', od: 'od-IN' };
 async function api(path, payload) {
@@ -238,7 +239,7 @@ function card(k, opts = {}) {
   <p class="ctx">Book <b>${esc(b.en)}</b> (<span class="tamil">${esc(b.ta)}</span>) · Chapter ${c.n}: <b>${esc(c.en)}</b> (<span class="tamil">${esc(c.ta)}</span>)</p>
   <details><summary>Tamil commentary (Mu. Varadarasanar)</summary><p class="tamil" lang="ta">${esc(k.mv)}</p></details>
   <div class="acts">
-    <button type="button" data-say="${k.n}" ${voice ? '' : 'hidden'}>🔊 Listen in Tamil</button>
+    <button type="button" data-say="${k.n}" ${voice || hasSpeech ? '' : 'hidden'}>🔊 Listen in Tamil</button>
     <button type="button" data-tr="${k.n}" ${voice && LANG() !== 'en' ? '' : 'hidden'}>Translate meaning</button>
     <button type="button" data-save="${k.n}">${on ? '★ Saved' : '☆ Save leaf'}</button>
     <button type="button" data-copy="${k.n}">Copy to share</button>
@@ -379,14 +380,24 @@ document.addEventListener('click', async e => {
     const k = K[+b.dataset.copy - 1], c = chapterOf(k.n);
     const txt = `Thirukkural ${k.n} · ${c.en}\n${k.l1}\n${k.l2}\n\n${k.t1}\n${k.t2}\n\n${k.x}\n\nFound with Kural for the World`;
     try { await navigator.clipboard.writeText(txt); toast('Copied, ready to share') } catch (err) { toast('Copy was blocked here') }
-  } else if (b.dataset.say && voice) {
+  } else if (b.dataset.say && (voice || hasSpeech)) {
     const k = K[+b.dataset.say - 1], old = b.textContent; b.textContent = '… loading voice'; b.disabled = true;
     try {
-      const a1 = await api('tts', { text: k.l1 + ' ' + k.l2, lang: 'ta-IN' });
-      b.textContent = '🔊 Playing'; await play(a1.audio);
-      const lc = LANG() === 'en' ? 'en-IN' : LCODE[LANG()];
-      const meaning = LANG() === 'en' ? k.x : (await api('translate', { text: k.x, target: lc })).text;
-      await play((await api('tts', { text: meaning, lang: lc })).audio);
+      let done = false;
+      if (voice && sarvamOK) {
+        try {
+          const a1 = await api('tts', { text: k.l1 + ' ' + k.l2, lang: 'ta-IN' });
+          b.textContent = '🔊 Playing'; await play(a1.audio);
+          const lc = LANG() === 'en' ? 'en-IN' : LCODE[LANG()];
+          const meaning = LANG() === 'en' ? k.x : (await api('translate', { text: k.x, target: lc })).text;
+          await play((await api('tts', { text: meaning, lang: lc })).audio);
+          done = true;
+        } catch (err) { sarvamOK = false }
+      }
+      if (!done) {
+        if (!hasSpeech) throw new Error('Voice is not available on this device');
+        b.textContent = '🔊 Playing'; await browserSpeak(k);
+      }
     } catch (err) { toast(err.message || 'Voice not available') } finally { b.textContent = old; b.disabled = false }
   } else if (b.dataset.tr) {
     const k = K[+b.dataset.tr - 1], box = b.closest('.card').querySelector('.tr');
@@ -411,6 +422,22 @@ async function load() {
 load().catch(err => { $('#loadTxt').textContent = 'Could not open the Kural data (' + err.message + '). Please reload the page.' });
 route();
 // ---------- voice helpers ----------
+// Backup voice: the browser's own speech engine, used when Sarvam is unavailable.
+function voicesReady() {
+  return new Promise(ok => { const v = speechSynthesis.getVoices(); if (v.length) return ok(v); const t = setTimeout(() => ok(speechSynthesis.getVoices()), 1200); speechSynthesis.onvoiceschanged = () => { clearTimeout(t); ok(speechSynthesis.getVoices()) } });
+}
+function say(text, lang, v) {
+  return new Promise(ok => { const u = new SpeechSynthesisUtterance(text); u.lang = lang; if (v) u.voice = v; u.rate = .9; u.onend = ok; u.onerror = ok; speechSynthesis.speak(u) });
+}
+async function browserSpeak(k) {
+  speechSynthesis.cancel();
+  const vs = await voicesReady(), pick = re => vs.find(v => re.test(v.lang));
+  const ta = pick(/^ta/i), en = pick(/^en[-_]IN/i) || pick(/^en/i);
+  if (ta) await say(k.l1 + ' ' + k.l2, 'ta-IN', ta);
+  else await say(k.t1 + '. ' + k.t2, 'en-IN', en);
+  await say(k.x, 'en-IN', en);
+  if (!ta) toast('Backup voice: this device has no Tamil voice, so it reads the transliteration');
+}
 let player = null;
 function play(b64) {
   return new Promise((ok, bad) => { if (player) player.pause(); player = new Audio('data:audio/wav;base64,' + b64); player.onended = ok; player.onerror = () => bad(new Error('Could not play audio')); player.play().catch(bad) });
@@ -441,7 +468,7 @@ async function toggleMic() {
       const off = new OfflineAudioContext(1, Math.ceil(decoded.duration * 16000), 16000);
       const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
       const pcm = (await off.startRendering()).getChannelData(0);
-      const r = await api('stt', { audio: b64(wav(pcm, 16000)) });
+      const r = await api('stt', { audio: b64(wav(pcm, 16000)) }).catch(() => { throw new Error('Voice input is not available right now. Please type your situation.') });
       if (!r.text) throw new Error('Could not hear any words, please try again');
       $('#sit').value = r.text; st.textContent = ''; ask(r.text).finally(() => $('#askBtn').disabled = false);
     } catch (e) { st.textContent = e.message }
@@ -459,6 +486,7 @@ try { const l = localStorage.getItem('kftw-lang'); if (l && LCODE[l]) $('#lang')
     ai = !!(h.keys?.groq || h.keys?.gemini || h.mock); voice = !!(h.keys?.sarvam || h.mock);
   } catch (e) { ai = voice = false }
   setMode();
+  if (voice || hasSpeech) document.querySelectorAll('[data-say]').forEach(x => x.hidden = false);
   if (voice) { document.querySelectorAll('[data-say]').forEach(x => x.hidden = false); if (navigator.mediaDevices && window.MediaRecorder) $('#mic').hidden = false; $('#lang').dispatchEvent(new Event('change')) }
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
