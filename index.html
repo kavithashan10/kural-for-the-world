@@ -4,179 +4,365 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kural for the World</title>
-<meta name="claude:search" content="An interactive guide to the Thirukkural, the classical Tamil book of ethics, for people who do not read Tamil. Describe a life situation or decision and it finds a fitting Kural, shown on a palm-leaf manuscript strip in Tamil with transliteration, English translation and meaning, and explains the value it teaches. Also has browse by chapter, a quiz and a saved collection.">
+<meta name="claude:search" content="An app that finds the Thirukkural couplet for your life situation and explains it, for people who don't read Tamil. Styled like a periwinkle game-console faceplate with beveled metal plates and a carbon command bar, with ivory reading pages, palm-leaf Kural strips and a pixel parrot guide. Includes browse by chapter, a quiz and saved Kurals.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#7a1326">
+<meta name="theme-color" content="#21242e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500;600;700&family=Mukta+Malar:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Serif+Display&family=Fira+Mono:wght@400;500&family=Fira+Sans:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning tool with a sense of occasion: calm, warm, reverent
-   IDEA an olai chuvadi, the Tamil palm-leaf manuscript: each Kural is a leaf strip with a string hole
-   PICTURE the answer leaf, large, under the question box; a tied bundle of leaves in the header band
-   COLOUR temple maroon band, palm-leaf ochre, lamp-black brown ink, kumkum red accent; white page
-   TYPE Noto Serif Tamil for Kurals and titles + Mukta Malar for text (both scripts)
-   LAYOUT header band with title and tabs; ask box then leaf full width; phone stacks the same order */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d08);--ink:light-dark(#22160c,#f2e6d0);--muted:light-dark(#6a5643,#b8a68d);--line:light-dark(#eadfcd,#3a2b1e);--panel:light-dark(#fbf5ea,#1e150e);--band:light-dark(#7a1326,#4f0c19);--leaf:light-dark(#e6c071,#c99b4a);--leafd:light-dark(#c9974a,#9c7231);--lnk:#2a1708;--acc:light-dark(#c8102e,#ff6b7a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE everyday learning tool dressed as a friendly machine: playful chrome outside, calm reading inside
+   IDEA a 2001 console faceplate (beveled periwinkle plates, carbon halftone command bar) holding ivory book pages and palm-leaf strips
+   PICTURE per-view hero plate: outlined box-art wordmark over a tinted mist field, a tied palm-leaf bundle; pixel parrot guide in the masthead
+   COLOUR periwinkle chassis, carbon command layer, ivory paper; gold nav words, amber tools, signal orange for every forward action
+   TYPE Archivo Black outlined display + DM Serif Display headings + Georgia reading + Fira Sans UI + Fira Mono indexes + Noto Serif Tamil
+   LAYOUT masthead, dual nav, hero, then two-thirds content beside a one-third action rail; below 760px one column, rail last */
+:root{color-scheme:light;--canvas:#7a8aba;--peri:#8ba1d4;--sky:#9fbee7;--lav:#acace7;--ice:#c0d5e6;--indigo:#3d4f97;--mind:#60619c;--plat:#dedede;--carbon:#21242e;--gold:#e48600;--amber:#ecab37;--signal:#f68d1f;--alert:#e60012;--teal:#206479;--gred:#a7282b;--ivory:#faf9f5;--oat:#f5f4ed;--hair:#dedcd1;--ink:#141413;--muted:#5e5d59;--leaf:#e6c071;--leafd:#c9974a;
+--ui:"Fira Sans",Arial,Helvetica,sans-serif;--mono:"Fira Mono",ui-monospace,monospace;--serif:Georgia,"Times New Roman",serif;--head:"DM Serif Display",Georgia,serif;--box:"Archivo Black","Arial Black",Arial,sans-serif;--ta:"Noto Serif Tamil",serif;--pix:"Silkscreen",var(--mono)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 "Mukta Malar",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1100px;margin:0 auto}
-header{background:var(--band);color:#fff3e0}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:center}
-h1{font:700 clamp(32px,5vw,50px)/1.05 "Noto Serif Tamil",serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.ta-sub{font:600 19px/1.4 "Noto Serif Tamil",serif;color:#f5c97a;margin:6px 0 10px}
-.lede{max-width:60ch;margin:0;color:#f3dcc7}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-nav a{color:#fff3e0;text-decoration:none;padding:9px 16px;border-radius:999px;border:1px solid #ffffff40;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
-nav a[aria-current=page]{background:#f5c97a;color:#3b0912;border-color:#f5c97a}
-nav a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.bundle{width:100%;height:auto}
-main .band{padding-top:28px}
-h2{font:600 clamp(24px,3vw,32px)/1.15 "Noto Serif Tamil",serif;margin:0 0 6px;letter-spacing:-.01em}
-h3{font:600 20px/1.3 "Noto Serif Tamil",serif;margin:0 0 6px}
-.muted{color:var(--muted)}
-.ask{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
-label.big{display:block;font:600 21px/1.3 "Noto Serif Tamil",serif;margin-bottom:8px}
-textarea{width:100%;min-height:96px;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--leafd);background:var(--bg);color:var(--ink);resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button{font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-button:hover{border-color:var(--leafd)}
-button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-size:17px;padding:10px 24px}
-button.go:disabled{opacity:.6;cursor:wait}
-.chip{font-weight:500;font-size:15px;min-height:40px;padding:6px 14px}
-.ex{font-weight:400;font-size:15px;text-align:start;border-radius:12px;background:transparent}
-.lbl{font-size:14px;color:var(--muted);margin:14px 0 6px}
-select{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-button.mic.rec{background:var(--acc);border-color:var(--acc);color:#fff}
-.tr{background:var(--panel);border-radius:10px;padding:8px 12px;margin:6px 0}
-.status{font-size:15px;color:var(--muted);min-height:1.6em;margin-top:8px}
-.leaf{position:relative;background:repeating-linear-gradient(180deg,#0000 0 7px,#7a4a1012 7px 8px),linear-gradient(180deg,#f3d58f,var(--leaf) 45%,var(--leafd));color:var(--lnk);border-radius:46px/50%;padding:clamp(22px,3vw,34px) clamp(28px,6vw,70px) clamp(22px,3vw,34px) clamp(54px,8vw,92px);box-shadow:inset 0 -6px 12px #6b3d0a40,inset 0 4px 6px #fff6,0 10px 0 -4px #00000014;margin:6px 0 14px}
-.leaf::before{content:"";position:absolute;left:clamp(22px,3.4vw,38px);top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px #0006,0 0 0 3px #a4732a}
-.leaf::after{content:"";position:absolute;left:clamp(28px,3.9vw,44px);top:0;bottom:50%;width:3px;background:var(--acc);opacity:.8;border-radius:2px}
-.leaf .ta{font:600 clamp(19px,2.6vw,27px)/1.6 "Noto Serif Tamil",serif;text-shadow:0 1px 0 #fff8,0 -1px 0 #5a32082e;margin:0}
-.leaf .num{position:absolute;right:clamp(20px,3vw,36px);top:12px;font:700 14px/1 "Mukta Malar",sans-serif;color:#6b3d0a}
-.card{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
-.say{font-style:italic;font-size:18px;margin:0 0 8px}
-.trn{white-space:pre-line;margin:6px 0}
-.mean{font-size:18px;margin:6px 0}
-.ctx{font-size:15px;color:var(--muted)}
-.ctx b{color:var(--ink);font-weight:600}
-details{margin:10px 0}
-summary{cursor:pointer;font-weight:600;min-height:32px}
-.tamil{font-family:"Noto Serif Tamil",serif}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.acts button{font-size:15px;min-height:40px;padding:6px 14px}
-.guide{border-inline-start:4px solid var(--acc);padding:4px 0 4px 18px;margin:18px 0}
-.value{font:600 22px/1.35 "Noto Serif Tamil",serif;margin:0 0 8px}
-.by{font-size:13px;color:var(--muted);margin:0 0 6px}
-.advice{background:var(--panel);border-radius:12px;padding:12px 16px;margin-top:12px}
-.safety{background:light-dark(#fff1e6,#3a1d0d);border:1px solid var(--leafd);border-radius:12px;padding:12px 16px;margin:12px 0}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.book{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
-.chs button{text-align:start;border-radius:12px;font-weight:500;font-size:15px;padding:8px 12px;line-height:1.35}
-.chs small{display:block;color:var(--muted);font-family:"Noto Serif Tamil",serif;font-size:13px}
-.q{font:600 21px/1.4 "Noto Serif Tamil",serif;margin:8px 0 14px}
-.opt{display:block;width:100%;text-align:start;border-radius:14px;padding:12px 16px;margin-bottom:10px;font-weight:400}
-.opt.ok{border-color:#2e8b57;background:light-dark(#e9f6ee,#123222)}
-.opt.no{border-color:var(--acc);background:light-dark(#fdecee,#3a1218)}
-.score{font-weight:700;color:var(--acc)}
-.empty{padding:24px;border:1.5px dashed var(--line);border-radius:16px;color:var(--muted)}
-.load{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}
-.load i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-footer a{color:inherit}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.on{opacity:1}
+body{background:repeating-linear-gradient(0deg,#ffffff0d 0 1px,#0000 1px 3px),linear-gradient(180deg,#8494c4,var(--canvas) 300px);color:var(--carbon);font:16px/1.55 var(--ui);overflow-x:clip}
+.shell{max-width:1180px;margin:0 auto;padding:0 max(16px,2vw)}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:no-preference){.leaf.new{animation:unroll .5s ease-out}@keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
-@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.bundle{display:none}.grid3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){body{font-size:16px}.leaf{border-radius:28px/40%}}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.tamil{font-family:var(--ta)}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.lbl{font:700 12px/1.2 var(--ui);text-transform:uppercase;letter-spacing:.06em}
+
+/* plates: beveled molded plastic, chamfered on the big ones */
+.plate{background:var(--peri);box-shadow:inset 0 2px 0 #ffffff8c,inset 2px 0 0 #ffffff40,inset 0 -3px 0 var(--indigo),inset -2px 0 0 #3d4f9780}
+.cham{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.paper{background:var(--ivory);color:var(--ink);box-shadow:inset 0 2px 0 #3d4f9766,inset 0 -1px 0 #fff}
+.carbon{background:radial-gradient(#ffffff14 1px,#0000 1.4px) 0 0/4px 4px,var(--carbon);color:#fff}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:14px 0 8px}
+.kili{display:flex;align-items:flex-end;gap:10px}
+.kili svg{width:64px;height:64px;image-rendering:pixelated;flex:none}
+.bubble{position:relative;background:#fff;color:var(--carbon);border-radius:10px;padding:8px 12px;font:500 14px/1.35 var(--ui);box-shadow:0 3px 0 var(--indigo);margin-bottom:22px;max-width:330px}
+.bubble::before{content:"";position:absolute;left:-9px;bottom:10px;border:9px solid #0000;border-right-color:#fff;border-left:0}
+.stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:6px}
+.stat{background:var(--carbon);color:var(--sky);font:12px/1 var(--mono);text-transform:uppercase;padding:6px 8px;border-radius:2px}
+.stat b{color:#fff;font-weight:500}
+
+/* dual navigation */
+.navbar{display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:54px}
+.logo{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--carbon);border-radius:999px;padding:6px 14px 6px 8px;text-decoration:none;box-shadow:inset 0 0 0 2px var(--indigo);flex:none}
+.logo i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--leaf);color:var(--carbon);font:700 13px/1 var(--ta);font-style:normal}
+.logo b{font:15px/1 var(--box);letter-spacing:.02em}
+.navlinks{display:flex;gap:2px;margin-left:10px;flex-wrap:wrap}
+.navlinks a{color:var(--gold);text-decoration:none;font:700 14px/1 var(--ui);text-transform:uppercase;letter-spacing:.06em;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid #0000}
+.navlinks a:hover{color:#ffb341}
+.navlinks a[aria-current=page]{color:#fff;border-bottom-color:var(--signal)}
+.navlinks small{color:var(--sky);margin-left:4px;font-weight:500}
+.navtools{margin-left:auto;display:flex;gap:6px}
+.menu{display:none;align-items:center}
+.sub{display:flex;flex-wrap:wrap;background:var(--sky);box-shadow:inset 0 -2px 0 var(--indigo)}
+.sub button,.sub a{background:none;border:0;border-right:1px solid #3d4f974d;color:var(--carbon);font:700 12px/1 var(--ui);text-transform:uppercase;letter-spacing:.06em;padding:0 14px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.sub button:hover,.sub a:hover{background:#ffffff59}
+
+/* chips and buttons */
+.chip-amber{background:linear-gradient(#f6c461,var(--amber));color:var(--carbon);border:0;border-radius:2px;box-shadow:inset 0 1px 0 #fff9,0 2px 0 #9a6a10;font:700 12px/1 var(--ui);text-transform:uppercase;letter-spacing:.06em;padding:0 14px;min-height:36px;cursor:pointer}
+.chip-amber:active{background:var(--gold);transform:translateY(1px);box-shadow:inset 0 1px 0 #fff6}
+.go{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(#ffa64a,var(--signal));color:#fff;border:0;border-radius:2px;box-shadow:inset 0 1px 0 #fff8,0 3px 0 #a5520a;font:700 15px/1 var(--ui);text-transform:uppercase;letter-spacing:.06em;padding:0 18px 0 20px;min-height:48px;cursor:pointer;text-shadow:0 1px 0 #a5520a}
+.go:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff8,0 1px 0 #a5520a}
+.go:disabled{opacity:.65;cursor:wait}
+.disc{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--signal);font:900 14px/1 var(--ui);text-shadow:none;flex:none}
+.arrow{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc27a,var(--signal) 60%);color:#fff;border:2px solid #fff;box-shadow:0 3px 0 #a5520a;font:900 20px/1 var(--ui);cursor:pointer;flex:none}
+.raised{background:#fff;color:var(--ink);border-style:solid;border-color:#f2f2f2 #ebebeb #ebebeb #f2f2f2;border-width:1px 2px 2px 1px;border-radius:4px;font:500 13px/1 var(--ui);text-transform:uppercase;letter-spacing:.04em;padding:0 10px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.raised:hover{border-color:#e0e0e0 #c9c9c9 #c9c9c9 #e0e0e0}
+.raised.on{color:var(--gred)}
+.slab{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:0;border-radius:0;padding:0 14px;min-height:50px;font:700 13px/1.2 var(--ui);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff26,inset 0 -2px 0 #000}
+.slab .ic{display:grid;place-items:center;width:28px;height:28px;background:var(--amber);color:var(--carbon);border-radius:2px;font-size:15px;flex:none}
+.slab:hover{background-color:#2d3140}
+select{min-height:44px;border:1px solid var(--carbon);border-radius:2px;background:#fff;padding:0 10px;font-size:16px}
+
+/* hero */
+.hero{position:relative;margin-top:10px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:center;overflow:hidden;--tint:var(--lav)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 35%,#ffffffb3,#fff0 60%),linear-gradient(135deg,var(--tint),color-mix(in srgb,var(--tint) 70%,var(--indigo)));z-index:0}
+body[data-v=browse] .hero{--tint:#3f8ea6}
+body[data-v=quiz] .hero{--tint:#c4474a}
+body[data-v=saved] .hero{--tint:var(--ice)}
+.hero>*{position:relative;z-index:1}
+.box{font:clamp(36px,6vw,64px)/.95 var(--box);font-style:italic;color:#fff;-webkit-text-stroke:3px var(--carbon);paint-order:stroke fill;text-shadow:5px 5px 0 var(--carbon);letter-spacing:.01em;margin:0;text-transform:uppercase}
+.box .ta{display:block;font:700 clamp(18px,2.4vw,24px)/1.4 var(--ta);font-style:normal;-webkit-text-stroke:0;text-shadow:2px 2px 0 var(--carbon);margin-top:10px;text-transform:none}
+.tag{font:400 18px/1.5 var(--serif);color:var(--carbon);max-width:52ch;margin:14px 0 16px}
+body[data-v=browse] .tag,body[data-v=quiz] .tag{color:#fff}
+.herogo{display:flex;align-items:center;gap:12px;font:700 13px/1.2 var(--ui);text-transform:uppercase;letter-spacing:.06em}
+body[data-v=browse] .herogo,body[data-v=quiz] .herogo{color:#fff}
+.bundle{width:100%;height:auto;filter:drop-shadow(4px 5px 0 #21242e59)}
+
+/* body grid */
+.body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin:14px 0}
+.col{display:flex;flex-direction:column;gap:14px}
+.mod{padding:0 0 12px}
+.slabel{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--canvas);box-shadow:inset 0 2px 0 #ffffff59,inset 0 -2px 0 var(--indigo);color:var(--carbon)}
+.slabel::before{content:"";width:14px;height:12px;background:repeating-linear-gradient(180deg,var(--carbon) 0 2px,#0000 2px 5px);flex:none}
+.slabel .r{margin-left:auto;font:500 12px/1 var(--mono);text-transform:uppercase}
+.in{padding:14px}
+
+/* ask form */
+.askf label.big{display:block;font-family:var(--head);font-weight:400;font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0 0 10px;color:var(--ink)}
+textarea{width:100%;min-height:110px;font:17px/1.5 var(--serif);padding:12px 14px;border-radius:2px;border:1px solid #9a9a9a;background:#fff;color:var(--ink);resize:vertical;box-shadow:inset 0 2px 3px #0000001f}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status{font:14px/1.4 var(--ui);color:var(--indigo);min-height:1.4em;margin-top:8px}
+.rows{display:flex;flex-direction:column;gap:6px}
+.nrow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--plat);border:0;border-radius:4px;padding:10px 10px 10px 14px;min-height:48px;cursor:pointer;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #b9b9c9;color:var(--indigo);font:600 15px/1.35 var(--ui)}
+.nrow:hover{background:#fff}
+.nrow .t{flex:1}
+.nrow small{display:block;color:var(--muted);font:400 13px/1.35 var(--ta)}
+.nrow .n{font:500 12px/1 var(--mono);color:var(--carbon);min-width:3.2em}
+.ach{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:2px;background:var(--signal);color:#fff;font:900 14px/1 var(--ui);box-shadow:0 2px 0 #a5520a;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+
+/* kural card: ivory page, palm leaf, spec rows */
+.kcard{margin-bottom:14px}
+.kbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px 8px 14px;background:#fafafa;border-bottom:1px solid #ebebeb}
+.kbar .mono{font-size:12px;color:var(--muted)}
+.kbar .chips{margin-left:auto}
+.leafwrap{padding:16px 14px 4px}
+.leaf{position:relative;background:repeating-linear-gradient(180deg,#0000 0 7px,#7a4a1012 7px 8px),linear-gradient(180deg,#f3d58f,var(--leaf) 45%,var(--leafd));color:#2a1708;border-radius:44px/50%;padding:clamp(18px,2.6vw,28px) clamp(26px,5vw,60px) clamp(18px,2.6vw,28px) clamp(54px,7vw,86px);box-shadow:inset 0 -6px 12px #6b3d0a40,inset 0 4px 6px #fff6,3px 4px 0 #21242e40}
+.leaf::before{content:"";position:absolute;left:clamp(22px,3vw,34px);top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--ivory);box-shadow:inset 0 2px 3px #0006,0 0 0 3px #a4732a}
+.leaf::after{content:"";position:absolute;left:clamp(28px,3.5vw,40px);top:0;bottom:50%;width:3px;background:var(--gred);opacity:.8}
+.leaf .ta{font:600 clamp(18px,2.3vw,25px)/1.65 var(--ta);text-shadow:0 1px 0 #fff8,0 -1px 0 #5a32082e;margin:0}
+.spec{margin:0;padding:6px 14px 10px}
+.spec>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--hair)}
+.spec>div:first-child{border-top:0}
+.spec dt{font:500 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.spec dd{margin:0;font:17px/1.55 var(--serif);color:var(--ink)}
+.spec dd.say{font-style:italic}
+.spec dd.pope{white-space:pre-line}
+.spec dd .sm{font:14px/1.5 var(--ui);color:var(--muted)}
+.tr{background:var(--oat);border:1px solid var(--hair);border-radius:4px;padding:8px 12px;margin-top:8px;font:16px/1.5 var(--serif)}
+details{border-top:1px solid var(--hair);margin:0 14px;padding:4px 0 10px}
+summary{cursor:pointer;font:500 12px/1 var(--mono);text-transform:uppercase;color:var(--muted);min-height:40px;display:flex;align-items:center}
+details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.leaf.new{animation:unroll .55s ease-out}@keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+
+/* answer and guidance */
+.ahead{padding:16px 14px 4px}
+.ahead h2,.vh{font:clamp(26px,3.4vw,36px)/1.1 var(--head);margin:0;color:var(--ink);letter-spacing:-.01em}
+.for{font:16px/1.5 var(--serif);color:var(--muted);margin:6px 0 0}
+.guide{padding:4px 14px 14px}
+.statement{font:400 clamp(19px,2.1vw,22px)/1.45 var(--serif);color:var(--ink);margin:10px 0 14px;letter-spacing:-.01em}
+.statement b{font:700 1em/1 var(--ui);letter-spacing:-.01em}
+.statement b .tamil{font-weight:600}
+.info{background:#fff;border-radius:4px;box-shadow:inset 0 0 0 1px #c9cde0,0 2px 0 var(--indigo);overflow:hidden}
+.info .tab{display:inline-block;background:var(--amber);color:var(--carbon);font:700 12px/1 var(--ui);text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;border-bottom-right-radius:4px}
+.info p{margin:0;padding:10px 14px 14px;font:17px/1.55 var(--serif);color:var(--ink)}
+.reflect{font:italic 18px/1.5 var(--serif);color:var(--ink);margin:14px 0 6px}
+.by{font:13px/1.5 var(--ui);color:var(--muted);margin:10px 0 0}
+.by b{display:inline-block;background:var(--amber);color:var(--carbon);font:700 11px/1 var(--ui);text-transform:uppercase;padding:4px 6px;border-radius:2px;margin-right:6px}
+.safety{background:#fff;border:2px solid var(--alert);border-radius:4px;padding:12px 14px;margin:10px 14px;font:16px/1.5 var(--ui);color:var(--ink)}
+.empty{margin:14px;padding:20px;border:1px dashed #9a9a9a;border-radius:4px;font:16px/1.5 var(--serif);color:var(--muted);background:#fff}
+
+/* browse */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
+.tile{position:relative;border:0;border-radius:4px;padding:16px 12px 14px;text-align:start;cursor:pointer;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;box-shadow:inset 0 2px 0 #ffffff59,inset 0 -3px 0 #0000004d;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff26 1px,#0000 1.5px) 0 0/6px 6px;pointer-events:none}
+.tile:nth-child(1){background:linear-gradient(160deg,#3f8ea6,var(--teal))}
+.tile:nth-child(2){background:linear-gradient(160deg,#c4474a,var(--gred))}
+.tile:nth-child(3){background:linear-gradient(160deg,#8f8fd8,var(--mind))}
+.tile .box{font-size:clamp(22px,3vw,30px);-webkit-text-stroke:2px var(--carbon);text-shadow:3px 3px 0 var(--carbon)}
+.tile .tamil{font:600 15px/1.3 var(--ta)}
+.tile .mono{font-size:12px;color:#ffffffd9}
+.tile[aria-pressed=true]{outline:3px solid var(--signal);outline-offset:-3px}
+.tile[aria-pressed=true]::after{content:"▼";position:absolute;right:10px;top:8px;color:var(--signal);text-shadow:0 1px 0 #000}
+
+/* quiz poll */
+.poll{padding:14px}
+.q{font:clamp(20px,2.4vw,24px)/1.35 var(--head);margin:0 0 12px;color:var(--ink)}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;background:#fff;border:1px solid #c9cde0;border-radius:4px;padding:12px 14px;margin-bottom:8px;cursor:pointer;color:var(--ink)}
+.opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid #8a8a9a;background:#fff;flex:none;margin-top:4px}
+.opt .tamil{font:600 16px/1.6 var(--ta);display:block}
+.opt .m{font:15px/1.45 var(--serif);color:var(--muted);display:block;margin-top:2px}
+.opt.ok{border-color:#2e8b57;background:#eef8f1}.opt.ok .dot{border-color:#2e8b57;background:radial-gradient(#2e8b57 45%,#fff 50%)}
+.opt.no{border-color:var(--alert);background:#fdeef0}.opt.no .dot{border-color:var(--alert);background:radial-gradient(var(--alert) 45%,#fff 50%)}
+.qres{font:17px/1.5 var(--serif);color:var(--ink)}
+.score{font:500 14px/1 var(--mono);background:var(--carbon);color:#fff;padding:6px 8px;border-radius:2px}
+
+/* right rail */
+.rail{display:flex;flex-direction:column;gap:14px;align-self:start;position:sticky;top:10px}
+.rail .slabs{display:flex;flex-direction:column;gap:3px}
+.rinfo{padding:0 0 4px}
+.rinfo p{margin:0;padding:10px 14px 0;font:16px/1.55 var(--serif);color:var(--ink)}
+.rinfo p:last-child{padding-bottom:12px}
+.promo{padding:14px;background:linear-gradient(160deg,#c6c6f0,var(--lav));border-radius:4px;box-shadow:inset 0 2px 0 #ffffff8c,inset 0 -3px 0 var(--indigo)}
+.promo .box{font-size:26px;-webkit-text-stroke:2px var(--carbon);text-shadow:3px 3px 0 var(--carbon)}
+.promo .ta{font:600 16px/1.7 var(--ta);margin:10px 0 6px;color:var(--carbon)}
+.promo .m{font:15px/1.45 var(--serif);color:var(--carbon);margin:0 0 10px}
+.promo .row{justify-content:space-between}
+.chapters{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+
+/* footer */
+.foot{margin:6px 0 20px;padding:20px clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.foot p{margin:0 0 10px;font:14px/1.6 var(--ui);color:var(--sky)}
+.foot a{color:#fff}
+.foot h3{font:20px/1.2 var(--head);color:#fff;margin:0 0 8px}
+.badge{display:inline-block;background:var(--amber);color:var(--carbon);font:700 11px/1.2 var(--ui);text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-radius:2px;margin:0 6px 8px 0}
+.micro{font:10px/1.6 var(--pix);color:var(--sky);letter-spacing:.04em;text-transform:uppercase}
+.load{height:8px;background:#fff;border-radius:2px;overflow:hidden;max-width:360px;box-shadow:inset 0 1px 2px #0004}
+.load i{display:block;height:100%;width:0;background:var(--signal)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--carbon);color:#fff;padding:10px 16px;border-radius:2px;font:14px/1.4 var(--ui);box-shadow:0 3px 0 var(--signal);opacity:0;pointer-events:none;transition:opacity .2s;max-width:min(92vw,520px)}
+.toast.on{opacity:1}
+
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) 200px}.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:96px}}
+@media(max-width:760px){
+  .body{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static}
+  .hero{grid-template-columns:minmax(0,1fr)}.bundle{display:none}
+  .stats{display:none}.bubble{margin-bottom:14px;font-size:13px}
+  .menu{display:inline-flex}
+  .navlinks{display:none;width:100%;margin:6px 0 0;order:3}
+  .navbar.open .navlinks{display:flex;flex-direction:column}
+  .navbar{flex-wrap:wrap}
+  .navlinks a{min-height:48px;border-bottom:1px solid #ffffff1a}
+  .sub{overflow-x:auto;flex-wrap:nowrap}.sub button,.sub a{flex:none}
+  .spec>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .kbar .chips{margin-left:0;width:100%}
+}
 </style>
 </head>
-<body>
-<header class="band"><div class="wrap hgrid">
-  <div>
-    <h1>Kural for the World</h1>
-    <p class="ta-sub">உலகுக்கு ஒரு குறள் · Thirukkural, 2,000 years of wisdom</p>
-    <p class="lede">Bring a real situation or a hard decision. Thiruvalluvar's 1,330 couplets, read in Tamil and understood in English, answer it.</p>
-    <nav aria-label="Sections">
-      <a href="#ask" data-v="ask">Ask Valluvar</a><a href="#browse" data-v="browse">Browse the book</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#saved" data-v="saved">My leaves <span id="savedN"></span></a>
-    </nav>
+<body data-v="ask">
+<div class="shell">
+  <div class="mast">
+    <div class="kili"><svg id="kili" viewBox="0 0 16 16" role="img" aria-label="Kili the parrot, your guide" shape-rendering="crispEdges"></svg>
+      <p class="bubble" id="bubble"><span class="tamil">வணக்கம்!</span> I'm Kili. Tell me what's on your mind and I'll find the Kural for it.</p></div>
+    <div class="stats"><span class="stat"><b>1,330</b> couplets</span><span class="stat"><b>133</b> chapters</span><span class="stat"><b>3</b> books</span></div>
   </div>
-  <svg class="bundle" viewBox="0 0 260 190" role="img" aria-label="A bundle of palm-leaf manuscripts tied with string">
-    <defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58f"/><stop offset="1" stop-color="#c9974a"/></linearGradient>
-    <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4b22"/><stop offset="1" stop-color="#5a2c10"/></linearGradient></defs>
-    <ellipse cx="130" cy="176" rx="118" ry="8" fill="#00000033"/>
-    <rect x="8" y="140" width="244" height="22" rx="11" fill="url(#wd)"/>
-    <g id="lv"><rect x="14" y="0" width="232" height="15" rx="7.5" fill="url(#lf)" stroke="#a8752e" stroke-width=".8"/></g>
-    <use href="#lv" y="124"/><use href="#lv" y="109" x="3"/><use href="#lv" y="94" x="-2"/><use href="#lv" y="79" x="4"/><use href="#lv" y="64" x="-1"/>
-    <rect x="8" y="40" width="244" height="22" rx="11" fill="url(#wd)"/>
-    <rect x="10" y="42" width="240" height="5" rx="2.5" fill="#ffffff22"/>
-    <path d="M62 30 V172 M198 30 V172" stroke="#e9d3a8" stroke-width="3"/>
-    <path d="M62 30 C 50 10, 30 18, 40 34 M62 30 C 80 8, 96 20, 80 34" fill="none" stroke="#e9d3a8" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="198" cy="34" r="6" fill="#c8102e"/>
-    <text x="130" y="57" text-anchor="middle" font-family="Noto Serif Tamil,serif" font-size="13" font-weight="700" fill="#f5c97a">திருக்குறள்</text>
-  </svg>
-</div></header>
 
-<main>
-<section class="band" id="v-ask"><div class="wrap">
-  <form class="ask" id="askForm">
-    <label class="big" for="sit">What situation are you facing?</label>
-    <textarea id="sit" placeholder="Describe it in your own words, in any language. For example: my colleague took credit for my work, should I complain to my manager or let it go?"></textarea>
-    <div class="row" style="margin-top:12px"><button class="go" id="askBtn" type="submit">Ask Valluvar</button><button type="button" class="mic" id="mic" hidden>🎤 Speak</button>
-      <label for="lang" class="muted" style="font-size:14px">Answer in</label>
-      <select id="lang"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="od">ଓଡ଼ିଆ</option></select>
-      <span class="muted" id="mode" style="font-size:14px"></span></div>
-    <div class="status" id="status" role="status" aria-live="polite"></div>
-    <p class="lbl">Try a real dilemma</p>
-    <div class="row" id="examples"></div>
-    <p class="lbl">Or pick a theme</p>
-    <div class="row" id="themes"></div>
-  </form>
-  <div id="loadBox" style="margin-top:20px"><p class="muted" id="loadTxt">Opening the palm-leaf bundle…</p><div class="load"><i id="loadBar"></i></div></div>
-  <div id="answer" style="margin-top:26px"></div>
-</div></section>
+  <header class="carbon navbar cham" id="navbar">
+    <a class="logo" href="#ask" aria-label="Kural for the World, home"><i>கு</i><b>KURAL</b></a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#ask" data-v="ask">Ask Valluvar</a><a href="#browse" data-v="browse">Browse</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#saved" data-v="saved">My leaves<small id="savedN"></small></a>
+    </nav>
+    <div class="navtools"><button type="button" class="chip-amber" id="todayBtn">Today's Kural</button><button type="button" class="chip-amber menu" id="menuBtn" aria-expanded="false">Menu</button></div>
+  </header>
+  <div class="sub">
+    <button type="button" data-scroll="about">About the Kural</button><button type="button" data-scroll="how">How it works</button><button type="button" id="installSub">Install app</button><a href="https://github.com/kavithashan10/kural-for-the-world">Source code</a>
+  </div>
 
-<section class="band" id="v-browse" hidden><div class="wrap">
-  <h2>The three books of the Kural</h2>
-  <p class="muted">133 chapters of 10 couplets each. Pick a chapter to read all of its leaves.</p>
-  <div id="books" class="grid3" style="margin-top:16px"></div>
-  <div id="chapter" style="margin-top:28px"></div>
-</div></section>
+  <section class="hero plate cham" aria-labelledby="heroTitle">
+    <div>
+      <h1 class="box" id="heroTitle">Ask Valluvar<span class="ta" id="heroTa">வள்ளுவரிடம் கேளுங்கள்</span></h1>
+      <p class="tag" id="heroTag">Bring a real situation or a hard decision. Thiruvalluvar's 2,000-year-old couplets, read in Tamil and understood in your language, answer it.</p>
+      <div class="herogo"><button type="button" class="arrow" id="heroGo" aria-label="Start">›</button><span id="heroGoTxt">Describe your situation</span></div>
+    </div>
+    <svg class="bundle" viewBox="0 0 260 190" role="img" aria-label="A bundle of palm-leaf manuscripts tied with string">
+      <defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58f"/><stop offset="1" stop-color="#c9974a"/></linearGradient>
+      <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4b22"/><stop offset="1" stop-color="#5a2c10"/></linearGradient></defs>
+      <rect x="8" y="140" width="244" height="22" rx="4" fill="url(#wd)" stroke="#21242e" stroke-width="2"/>
+      <g id="lv"><rect x="14" y="0" width="232" height="15" rx="7.5" fill="url(#lf)" stroke="#21242e" stroke-width="1.5"/></g>
+      <use href="#lv" y="124"/><use href="#lv" y="109" x="3"/><use href="#lv" y="94" x="-2"/><use href="#lv" y="79" x="4"/><use href="#lv" y="64" x="-1"/>
+      <rect x="8" y="40" width="244" height="22" rx="4" fill="url(#wd)" stroke="#21242e" stroke-width="2"/>
+      <rect x="11" y="43" width="238" height="4" fill="#ffffff2e"/>
+      <path d="M62 30 V172 M198 30 V172" stroke="#f5e6c4" stroke-width="3"/>
+      <path d="M62 30 C 50 10, 30 18, 40 34 M62 30 C 80 8, 96 20, 80 34" fill="none" stroke="#f5e6c4" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="198" cy="34" r="7" fill="#f68d1f" stroke="#21242e" stroke-width="2"/>
+      <text x="130" y="57" text-anchor="middle" font-family="Noto Serif Tamil,serif" font-size="13" font-weight="700" fill="#f3d58f">திருக்குறள்</text>
+    </svg>
+  </section>
 
-<section class="band" id="v-quiz" hidden><div class="wrap" style="max-width:780px">
-  <h2>Which Kural fits?</h2>
-  <p class="muted">Read the situation, then choose the couplet Valluvar would offer. Score: <span class="score" id="score">0 / 0</span></p>
-  <div id="quiz"></div>
-</div></section>
+  <div class="body">
+    <main class="col">
+      <section id="v-ask" class="col">
+        <form class="plate cham mod askf" id="askForm">
+          <div class="slabel"><span class="lbl">Ask Valluvar</span><span class="r" id="mode"></span></div>
+          <div class="in">
+            <div class="paper in" style="border-radius:2px">
+              <label class="big" for="sit">What situation are you facing?</label>
+              <textarea id="sit" placeholder="Describe it in your own words, in any language. For example: my colleague took credit for my work, should I complain to my manager or let it go?"></textarea>
+              <div class="row" style="margin-top:12px">
+                <button class="go" id="askBtn" type="submit">Ask Valluvar <span class="disc">›</span></button>
+                <button type="button" class="chip-amber" id="mic" hidden>🎤 Speak</button>
+                <label for="lang" class="lbl" style="color:var(--muted)">Answer in</label>
+                <select id="lang"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="od">ଓଡ଼ିଆ</option></select>
+              </div>
+              <div class="status" id="status" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="slabel"><span class="lbl">Try a real dilemma</span></div>
+          <div class="in rows" id="examples"></div>
+          <div class="slabel"><span class="lbl">Or pick a theme</span></div>
+          <div class="in chips" id="themes"></div>
+        </form>
+        <div id="loadBox" class="plate cham in"><p class="lbl" id="loadTxt" style="margin:0 0 8px">Opening the palm-leaf bundle…</p><div class="load"><i id="loadBar"></i></div></div>
+        <div id="answer" class="plate cham"></div>
+      </section>
 
-<section class="band" id="v-saved" hidden><div class="wrap">
-  <h2>My leaf collection</h2>
-  <p class="muted">Kurals you saved, kept in this browser.</p>
-  <div id="saved"></div>
-</div></section>
+      <section id="v-browse" class="col" hidden>
+        <div class="plate cham mod">
+          <div class="slabel"><span class="lbl">The three books</span><span class="r">Pick one</span></div>
+          <div class="tiles" id="books"></div>
+          <div class="slabel"><span class="lbl" id="chTitle">Chapters</span><span class="r" id="chCount"></span></div>
+          <div class="in rows" id="chlist"></div>
+        </div>
+        <div id="chapter" class="plate cham" hidden></div>
+      </section>
 
-<section class="band" id="v-kural" hidden><div class="wrap"><div id="one"></div><button type="button" onclick="history.back()">Back</button></div></section>
-</main>
+      <section id="v-quiz" class="col" hidden>
+        <div class="plate cham mod">
+          <div class="slabel"><span class="lbl">Which Kural fits?</span><span class="r">Score <span class="score" id="score">0 / 0</span></span></div>
+          <div class="paper poll" id="quiz" style="margin:14px 14px 0;border-radius:2px"></div>
+        </div>
+      </section>
 
-<footer class="band"><div class="wrap">
-  <p>The Thirukkural was composed by Thiruvalluvar around 2,000 years ago and has been translated into more than 40 languages. Text, transliteration and the Tamil commentary of Mu. Varadarasanar from the open <a href="https://github.com/tk120404/thirukkural">tk120404/thirukkural</a> dataset; English verse by G. U. Pope (1886). The Kurals are always shown exactly as written; only the "how it applies to you" notes are written by AI (Groq or Gemini). Voice and translation by Sarvam AI.</p>
-  <p>A LEADATHON 2026 prototype for problem statement TCH-05, Take Tamil to the World.</p>
-</div></footer>
+      <section id="v-saved" class="col" hidden>
+        <div class="plate cham mod">
+          <div class="slabel"><span class="lbl">My leaf collection</span><span class="r">Kept in this browser</span></div>
+          <div class="in rows" id="saved"></div>
+        </div>
+      </section>
+
+      <section id="v-kural" class="col" hidden>
+        <div class="plate cham mod"><div class="slabel"><span class="lbl">Leaf</span></div><div id="one"></div><div class="in"><button type="button" class="raised" onclick="history.back()">‹ Back</button></div></div>
+      </section>
+    </main>
+
+    <aside class="rail" aria-label="Actions and information">
+      <div class="slabs">
+        <button type="button" class="carbon slab" id="railAsk"><span class="ic">?</span>Ask about my life</button>
+        <button type="button" class="carbon slab" id="railMic" hidden><span class="ic">🎤</span>Speak my situation</button>
+        <button type="button" class="carbon slab" id="railQuiz"><span class="ic">✓</span>Play the quiz</button>
+        <button type="button" class="carbon slab" id="installRail"><span class="ic">⤓</span>Install the app</button>
+      </div>
+      <div class="plate cham rinfo" id="about">
+        <div class="slabel"><span class="lbl">What is the Thirukkural?</span></div>
+        <p>A Tamil book of ethics written by <b>Thiruvalluvar</b> about 2,000 years ago: 1,330 two-line couplets in 133 chapters, across three books on virtue, wealth and love.</p>
+        <p>It speaks to everyday life without naming any religion or nation, which is why it has been translated into more than 40 languages.</p>
+      </div>
+      <div class="promo" id="promo"><p class="lbl" style="margin:0">Loading today's leaf…</p></div>
+      <div class="plate cham rinfo" id="how">
+        <div class="slabel"><span class="lbl">How it works</span></div>
+        <p><b>1.</b> You describe a situation, typed or spoken.</p>
+        <p><b>2.</b> AI picks the fitting Kural by its number. It never writes or edits a Kural; the text comes from the book.</p>
+        <p><b>3.</b> You read it in Tamil with transliteration, translation and meaning, plus a labelled note on how it applies to you.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="carbon cham foot">
+    <div>
+      <h3>Kural for the World</h3>
+      <p>The Thirukkural by Thiruvalluvar. Text, transliteration and the Tamil commentary of Mu. Varadarasanar from the open <a href="https://github.com/tk120404/thirukkural">tk120404/thirukkural</a> dataset; English verse by G. U. Pope (1886). The "how it applies to you" notes are written by AI (Groq or Gemini); voice and translation by Sarvam AI.</p>
+    </div>
+    <div>
+      <span class="badge">AI never edits the Kural</span><span class="badge">Works offline</span><span class="badge">11 languages</span>
+      <p class="micro">LEADATHON 2026 · Track 04 · TCH-05 Take Tamil to the World</p>
+    </div>
+  </footer>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let K = [], CH = [], BOOKS = [], ai = false, voice = false, uid = 0, sarvamOK = true;
+let K = [], CH = [], BOOKS = [], ai = false, voice = false, uid = 0, sarvamOK = true, todayN = 0, curBook = 1;
 const hasSpeech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 const LANG = () => $('#lang').value;
 const LCODE = { en: 'en-IN', ta: 'ta-IN', hi: 'hi-IN', te: 'te-IN', ml: 'ml-IN', kn: 'kn-IN', bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', pa: 'pa-IN', od: 'od-IN' };
@@ -185,6 +371,13 @@ async function api(path, payload) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(j.error || 'HTTP ' + r.status); e.status = r.status; throw e }
   return j;
+}
+
+// ---------- Kili, the pixel parrot ----------
+{
+  const MAP = ['......GGGG......', '....GGGGGGG.....', '...GGGGGKWGG....', '...GGGGGGGGRR...', '..GGGGGGGGGRRR..', '..GGGGGGGGGGR...', '..GGLLLLGGGG....', '.GGLLLLLLGGG....', '.GGLLLLLLGGG....', '.GGGLLLLLGG.....', '..GGGLLLGGG.....', '...GGGGGGG......', '....YY..YY......', 'BBBBBBBBBBBBBBBB', '...TT...........', '..TT............'];
+  const COL = { G: '#2fa84f', L: '#8fdc6a', K: '#21242e', W: '#ffffff', R: '#e8402e', Y: '#ecab37', B: '#7a4a22', T: '#1f7a3a' };
+  $('#kili').innerHTML = MAP.flatMap((row, y) => [...row].map((c, x) => COL[c] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${COL[c]}"/>` : '')).join('');
 }
 
 const THEMES = [
@@ -224,28 +417,35 @@ const chapterOf = n => CH[Math.floor((n - 1) / 10)];
 const bookOf = c => BOOKS[c.b - 1];
 let saved = [];
 try { saved = JSON.parse(localStorage.getItem('kftw-saved') || '[]') } catch (e) { saved = [] }
-const persist = () => { try { localStorage.setItem('kftw-saved', JSON.stringify(saved)) } catch (e) {} ; $('#savedN').textContent = saved.length ? '(' + saved.length + ')' : '' };
-const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800) };
+const persist = () => { try { localStorage.setItem('kftw-saved', JSON.stringify(saved)) } catch (e) {} ; $('#savedN').textContent = saved.length ? ' ' + saved.length : '' };
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200) };
+const pad = n => String(n).padStart(4, '0');
 
 function leaf(k, big) {
-  return `<div class="leaf${big ? ' new' : ''}"><span class="num">Kural ${k.n}</span><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p></div>`;
+  return `<div class="leafwrap"><div class="leaf${big ? ' new' : ''}"><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p></div></div>`;
 }
 function card(k, opts = {}) {
   const c = chapterOf(k.n), b = bookOf(c), on = saved.includes(k.n);
-  return `<article class="card">${leaf(k, opts.big)}
-  <p class="say" lang="ta-Latn">${esc(k.t1)}<br>${esc(k.t2)}</p>
-  <p class="trn">${esc(k.c)}</p>
-  <p class="mean"><b>Meaning:</b> ${esc(k.x)}</p><div class="tr" id="tr-${k.n}-${uid++}" hidden></div>
-  <p class="ctx">Book <b>${esc(b.en)}</b> (<span class="tamil">${esc(b.ta)}</span>) · Chapter ${c.n}: <b>${esc(c.en)}</b> (<span class="tamil">${esc(c.ta)}</span>)</p>
-  <details><summary>Tamil commentary (Mu. Varadarasanar)</summary><p class="tamil" lang="ta">${esc(k.mv)}</p></details>
-  <div class="acts">
-    <button type="button" data-say="${k.n}" ${voice || hasSpeech ? '' : 'hidden'}>🔊 Listen in Tamil</button>
-    <button type="button" data-tr="${k.n}" ${voice && LANG() !== 'en' ? '' : 'hidden'}>Translate meaning</button>
-    <button type="button" data-save="${k.n}">${on ? '★ Saved' : '☆ Save leaf'}</button>
-    <button type="button" data-copy="${k.n}">Copy to share</button>
-    <button type="button" data-open="${k.n}">Link</button>
-  </div></article>`;
+  return `<article class="paper kcard">
+  <div class="kbar"><span class="mono">Kural ${pad(k.n)} · Ch ${c.n}/133</span>
+    <div class="chips">
+      <button type="button" class="raised" data-say="${k.n}" ${voice || hasSpeech ? '' : 'hidden'}>🔊 Listen</button>
+      <button type="button" class="raised" data-tr="${k.n}" ${voice && LANG() !== 'en' ? '' : 'hidden'}>Translate</button>
+      <button type="button" class="raised${on ? ' on' : ''}" data-save="${k.n}">${on ? '★ Saved' : '☆ Save'}</button>
+      <button type="button" class="raised" data-copy="${k.n}">Copy</button>
+      <button type="button" class="raised" data-open="${k.n}">Link</button>
+    </div></div>
+  ${leaf(k, opts.big)}
+  <dl class="spec">
+    <div><dt>Say it</dt><dd class="say" lang="ta-Latn">${esc(k.t1)}<br>${esc(k.t2)}</dd></div>
+    <div><dt>In English verse</dt><dd class="pope">${esc(k.c)}</dd></div>
+    <div><dt>Meaning</dt><dd>${esc(k.x)}<div class="tr" hidden></div></dd></div>
+    <div><dt>From</dt><dd>${esc(c.en)} <span class="tamil">· ${esc(c.ta)}</span><br><span class="sm">Book of ${esc(b.en)} (<span class="tamil">${esc(b.ta)}</span>) · chapter ${c.n} of 133</span></dd></div>
+  </dl>
+  <details><summary>Tamil commentary · Mu. Varadarasanar</summary><p lang="ta">${esc(k.mv)}</p></details>
+  </article>`;
 }
+const krow = k => { const c = chapterOf(k.n); return `<button type="button" class="nrow" data-open="${k.n}"><span class="n">${pad(k.n)}</span><span class="t">${esc(c.en)}<small>${esc(k.l1)} ${esc(k.l2)}</small></span><span class="ach">›</span></button>` };
 
 // ---------- offline matching ----------
 const STOP = new Set('a an the i me my we our you your he she it they them to of in on for and or but is am are was were be been should would could can do does did have has had what how with at by this that so not no if about from as into too very just want need'.split(' '));
@@ -265,23 +465,28 @@ function localMatch(q) {
 
 // ---------- Ask Valluvar ----------
 const RISK = /suicid|kill myself|end my life|end it all|self.?harm|hurt myself|want to die|abuse[sd]?|beat(s|ing)? me|violence|threaten/i;
+
 function safetyNote() {
   return `<div class="safety"><b>You don't have to face this alone.</b> If you are in danger or thinking of harming yourself, please talk to someone you trust now, or call a helpline. In India: Tele-MANAS <b>14416</b> (free, 24 hours) or emergency <b>112</b>.</div>`;
 }
 function renderAnswer(q, main, related, g) {
   const c = chapterOf(main.n);
-  let h = `<h2>Valluvar's answer</h2><p class="muted">For: “${esc(q.length > 160 ? q.slice(0, 157) + '…' : q)}”</p>`;
+  let h = `<div class="slabel"><span class="lbl">Valluvar's answer</span><span class="r">Kural ${pad(main.n)}</span></div>
+    <div class="ahead"><h2>${esc(c.en)}</h2><p class="for">For: “${esc(q.length > 160 ? q.slice(0, 157) + '…' : q)}”</p></div>`;
   if (RISK.test(q) || g?.safety) h += safetyNote();
-  h += card(main, { big: true });
+  h += `<div class="in">${card(main, { big: true })}`;
   if (g) {
-    h += `<div class="guide"><p class="by">Interpretation by AI (${esc(g.provider || "AI")}), based on the Kural above. The Kural itself is shown exactly as written.</p>
-      <p class="value">${esc(g.value)}</p><p>${esc(g.application)}</p>
-      <div class="advice"><b>What Valluvar would advise:</b> ${esc(g.advice)}</div>
-      ${g.reflect ? `<p style="margin-top:12px"><b>Reflect:</b> ${esc(g.reflect)}</p>` : ''}</div>`;
+    const m = String(g.value || '').match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    const lead = m ? `${esc(m[1])} <span class="tamil">(${esc(m[2])})</span>` : esc(g.value);
+    h += `<div class="paper guide"><p class="statement"><b>${lead}.</b> ${esc(g.application)}</p>
+      <div class="info"><span class="tab">What Valluvar would advise</span><p>${esc(g.advice)}</p></div>
+      ${g.reflect ? `<p class="reflect">${esc(g.reflect)}</p>` : ''}
+      <p class="by"><b>AI note</b>Interpretation by ${esc(g.provider || 'AI')}, based on the Kural above. The Kural itself is shown exactly as written.</p></div>`;
   } else {
-    h += `<div class="guide"><p class="value">The value: ${esc(c.en)} <span class="tamil">(${esc(c.ta)})</span></p><p>Read the meaning above against your situation: what would someone who lives by this value do next? ${ai ? '' : 'Personal interpretation needs an internet connection.'}</p></div>`;
+    h += `<div class="paper guide"><p class="statement"><b>${esc(c.en)} <span class="tamil">(${esc(c.ta)})</span>.</b> Read the meaning against your situation: what would someone who lives by this value do next?</p>${ai ? '' : '<p class="by">A personal interpretation needs an internet connection.</p>'}</div>`;
   }
-  if (related.length) h += `<h3 style="margin-top:22px">Two more leaves for a wider view</h3>` + related.map(k => card(k)).join('');
+  h += `</div>`;
+  if (related.length) h += `<div class="slabel"><span class="lbl">Two more leaves for a wider view</span></div><div class="in">${related.map(k => card(k)).join('')}</div>`;
   $('#answer').innerHTML = h;
   $('#answer').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
@@ -306,20 +511,24 @@ async function ask(q) {
   if (!ai) st.textContent = '';
   btn.disabled = false;
 }
+
 $('#askForm').addEventListener('submit', e => { e.preventDefault(); ask($('#sit').value).finally(() => $('#askBtn').disabled = false) });
-$('#examples').innerHTML = EXAMPLES.map((x, i) => `<button type="button" class="ex" data-ex="${i}">${esc(x)}</button>`).join('');
-$('#themes').innerHTML = THEMES.map((t, i) => `<button type="button" class="chip" data-th="${i}">${esc(t[0])}</button>`).join('');
-const setMode = () => { $('#mode').textContent = ai ? '' : 'Offline mode: keyword matching' };
+$('#examples').innerHTML = EXAMPLES.map((x, i) => `<button type="button" class="nrow" data-ex="${i}"><span class="t">${esc(x)}</span><span class="ach">›</span></button>`).join('');
+$('#themes').innerHTML = THEMES.map((t, i) => `<button type="button" class="raised" data-th="${i}">${esc(t[0])}</button>`).join('');
+const setMode = () => { $('#mode').textContent = ai ? 'AI online' : 'Offline mode' };
 
 // ---------- browse ----------
 function renderBooks() {
-  $('#books').innerHTML = BOOKS.map(b => `<div class="book"><h3>${esc(b.en)} <span class="tamil muted" style="font-size:16px">${esc(b.ta)}</span></h3><p class="muted" style="margin:0;font-size:14px">${CH.filter(c => c.b === b.n).length} chapters</p>
-    <div class="chs">${CH.filter(c => c.b === b.n).map(c => `<button type="button" data-ch="${c.n}">${c.n}. ${esc(c.en)}<small>${esc(c.ta)}</small></button>`).join('')}</div></div>`).join('');
+  $('#books').innerHTML = BOOKS.map(b => `<button type="button" class="tile" data-book="${b.n}" aria-pressed="${b.n === curBook}"><span class="mono">Book ${b.n} · ${CH.filter(c => c.b === b.n).length} chapters</span><span class="box">${esc(b.en)}</span><span class="tamil">${esc(b.ta)}</span></button>`).join('');
+  const list = CH.filter(c => c.b === curBook), b = BOOKS[curBook - 1];
+  $('#chTitle').textContent = 'Chapters of ' + b.en; $('#chCount').textContent = list.length + ' chapters';
+  $('#chlist').innerHTML = list.map(c => `<button type="button" class="nrow" data-ch="${c.n}"><span class="n">${String(c.n).padStart(3, '0')}</span><span class="t">${esc(c.en)}<small>${esc(c.ta)}</small></span><span class="ach">›</span></button>`).join('');
 }
 function showChapter(n) {
-  const c = CH[n - 1];
-  $('#chapter').innerHTML = `<h2>Chapter ${c.n}: ${esc(c.en)}</h2><p class="muted"><span class="tamil">${esc(c.ta)}</span> · ${esc(c.tr)} · Kurals ${c.s}–${c.e}</p>` + K.slice(c.s - 1, c.e).map(k => card(k)).join('');
-  $('#chapter').scrollIntoView({ block: 'start' });
+  const c = CH[n - 1], el = $('#chapter');
+  el.hidden = false;
+  el.innerHTML = `<div class="slabel"><span class="lbl">Chapter ${c.n} of 133</span><span class="r">Kurals ${c.s}–${c.e}</span></div><div class="ahead"><h2>${esc(c.en)}</h2><p class="for"><span class="tamil">${esc(c.ta)}</span> · ${esc(c.tr)}</p></div><div class="in">` + K.slice(c.s - 1, c.e).map(k => card(k)).join('') + `</div>`;
+  el.scrollIntoView({ block: 'start' });
 }
 
 // ---------- quiz ----------
@@ -330,7 +539,8 @@ function newQuestion() {
   const correct = pickFrom(t[1]);
   const others = THEMES.filter(o => o !== t && !o[1].some(c => t[1].includes(c))).sort(() => Math.random() - .5).slice(0, 2).map(o => pickFrom(o[1]));
   const opts = [correct, ...others].sort(() => Math.random() - .5);
-  $('#quiz').innerHTML = `<p class="q">${esc(t[2])}</p>` + opts.map(k => `<button type="button" class="opt" data-pick="${k.n}" data-right="${correct.n}"><span class="tamil" lang="ta">${esc(k.l1)} ${esc(k.l2)}</span><br><span class="muted">${esc(k.x)}</span></button>`).join('') + `<div id="qres"></div>`;
+  $('#quiz').dataset.done = '';
+  $('#quiz').innerHTML = `<p class="lbl" style="color:var(--muted);margin:0 0 6px">The situation</p><p class="q">${esc(t[2])}</p>` + opts.map(k => `<button type="button" class="opt" data-pick="${k.n}" data-right="${correct.n}"><span class="dot"></span><span><span class="tamil" lang="ta">${esc(k.l1)} ${esc(k.l2)}</span><span class="m">${esc(k.x)}</span></span></button>`).join('') + `<div id="qres"></div>`;
 }
 function pick(btn) {
   if ($('#quiz').dataset.done === '1') return;
@@ -340,48 +550,81 @@ function pick(btn) {
   $('#score').textContent = qs.right + ' / ' + qs.total;
   document.querySelectorAll('.opt').forEach(b => { if (+b.dataset.pick === r) b.classList.add('ok'); else if (b === btn) b.classList.add('no') });
   const c = chapterOf(r);
-  $('#qres').innerHTML = `<p><b>${r === p ? 'Right!' : 'Not quite.'}</b> Kural ${r} comes from the chapter <b>${esc(c.en)}</b> (<span class="tamil">${esc(c.ta)}</span>).</p><div class="row"><button class="go" type="button" id="nextQ">Next situation</button><button type="button" data-open="${r}">Read Kural ${r}</button></div>`;
+  $('#qres').innerHTML = `<p class="qres"><b>${r === p ? 'Right!' : 'Not quite.'}</b> Kural ${r} comes from the chapter <b>${esc(c.en)}</b> (<span class="tamil">${esc(c.ta)}</span>).</p><div class="row"><button class="go" type="button" id="nextQ">Next situation <span class="disc">›</span></button><button type="button" class="raised" data-open="${r}">Read Kural ${r}</button></div>`;
 }
 
-// ---------- saved / single ----------
+// ---------- saved / promo ----------
 function renderSaved() {
-  $('#saved').innerHTML = saved.length ? saved.map(n => card(K[n - 1])).join('') : `<div class="empty">No leaves yet. Use “☆ Save leaf” on any Kural to keep it here.</div>`;
+  $('#saved').innerHTML = saved.length ? saved.map(n => krow(K[n - 1])).join('') : `<div class="empty">No leaves yet. Use “☆ Save” on any Kural to keep it here.</div>`;
+}
+function renderPromo() {
+  const k = K[todayN - 1], c = chapterOf(k.n);
+  $('#promo').innerHTML = `<p class="box">Today's leaf</p><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p><p class="m">${esc(k.x)}</p><div class="row"><span class="mono" style="font-size:12px">${esc(c.en)}</span><button type="button" class="arrow" data-open="${k.n}" aria-label="Open today's Kural">›</button></div>`;
 }
 
 // ---------- routing ----------
 const VIEWS = ['ask', 'browse', 'quiz', 'saved', 'kural'];
+const HERO = {
+  ask: ['Ask Valluvar', 'வள்ளுவரிடம் கேளுங்கள்', "Bring a real situation or a hard decision. Thiruvalluvar's 2,000-year-old couplets, read in Tamil and understood in your language, answer it.", 'Describe your situation', "<span class='tamil'>வணக்கம்!</span> I'm Kili. Tell me what's on your mind and I'll find the Kural for it."],
+  browse: ['The Book', 'திருக்குறள்', 'Three books, 133 chapters, ten couplets each. Pick a book, then a chapter, and read every leaf.', 'Pick a book below', 'Virtue, wealth and love: which book shall we open first?'],
+  quiz: ['Quiz Time', 'எந்தக் குறள்?', 'Read the situation and choose the couplet Valluvar would offer. Learn the Kural one choice at a time.', 'Start answering', "Let's see how well you know Valluvar!"],
+  saved: ['My Leaves', 'என் ஓலைகள்', 'The Kurals you kept. They stay in this browser, ready to read and share.', 'Open a saved leaf', 'Your own little palm-leaf bundle.'],
+  kural: ['One Leaf', 'ஒரு குறள்', 'A single Kural, with its transliteration, translation, meaning and commentary.', 'Read it below', 'Share this leaf with a friend!'],
+};
 function route() {
   const h = location.hash.slice(1); let v = VIEWS.includes(h) ? h : 'ask', n = 0;
   const m = h.match(/^kural-(\d{1,4})$/); if (m && +m[1] >= 1 && +m[1] <= 1330) { v = 'kural'; n = +m[1] }
   VIEWS.forEach(x => $('#v-' + x).hidden = x !== v);
-  document.querySelectorAll('nav a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') });
+  document.body.dataset.v = v;
+  const [t, ta, tag, go, bub] = HERO[v];
+  $('#heroTitle').firstChild.textContent = t; $('#heroTa').textContent = ta; $('#heroTag').textContent = tag; $('#heroGoTxt').textContent = go; $('#bubble').innerHTML = bub;
+  document.querySelectorAll('.navlinks a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') });
+  $('#navbar').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
   if (!K.length) return;
-  if (v === 'kural') $('#one').innerHTML = card(K[n - 1], { big: true });
+  if (v === 'kural') { const k = K[n - 1]; $('#one').innerHTML = `<div class="ahead"><h2>${esc(chapterOf(k.n).en)}</h2></div><div class="in">${card(k, { big: true })}</div>` }
   if (v === 'browse' && !$('#books').innerHTML) renderBooks();
   if (v === 'quiz' && !$('#quiz').innerHTML) newQuestion();
   if (v === 'saved') renderSaved();
 }
 addEventListener('hashchange', route);
 
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e });
+async function install() {
+  if (installEvt) { installEvt.prompt(); installEvt = null; return }
+  toast('To install: open your browser menu and choose "Add to Home screen" or "Install app".');
+}
+
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.ex) { $('#sit').value = EXAMPLES[+b.dataset.ex]; ask($('#sit').value).finally(() => $('#askBtn').disabled = false) }
   else if (b.dataset.th) { const t = THEMES[+b.dataset.th]; $('#sit').value = t[2]; ask(t[2]).finally(() => $('#askBtn').disabled = false) }
+  else if (b.dataset.book) { curBook = +b.dataset.book; renderBooks(); $('#chapter').hidden = true }
   else if (b.dataset.ch) showChapter(+b.dataset.ch);
   else if (b.dataset.pick) pick(b);
-  else if (b.id === 'nextQ') { $('#quiz').dataset.done = ''; newQuestion() }
+  else if (b.id === 'nextQ') newQuestion();
+  else if (b.dataset.scroll) $('#' + b.dataset.scroll).scrollIntoView({ block: 'start' });
+  else if (b.id === 'menuBtn') { const o = $('#navbar').classList.toggle('open'); b.setAttribute('aria-expanded', String(o)) }
+  else if (b.id === 'installSub' || b.id === 'installRail') install();
+  else if (b.id === 'todayBtn' && todayN) location.hash = 'kural-' + todayN;
+  else if (b.id === 'railAsk' || b.id === 'heroGo') {
+    if (document.body.dataset.v === 'ask' || b.id === 'railAsk') { if (location.hash !== '#ask') location.hash = 'ask'; setTimeout(() => { $('#sit').scrollIntoView({ block: 'center' }); $('#sit').focus() }, 60) }
+    else { const t = { browse: '#books', quiz: '#quiz', saved: '#saved', kural: '#one' }[document.body.dataset.v]; $(t)?.scrollIntoView({ block: 'start' }) }
+  }
+  else if (b.id === 'railMic') { if (location.hash !== '#ask') location.hash = 'ask'; $('#mic').click() }
+  else if (b.id === 'railQuiz') location.hash = 'quiz';
   else if (b.dataset.open) location.hash = 'kural-' + b.dataset.open;
   else if (b.dataset.save) {
     const n = +b.dataset.save, i = saved.indexOf(n);
     if (i < 0) saved.unshift(n); else saved.splice(i, 1);
-    persist(); document.querySelectorAll(`[data-save="${n}"]`).forEach(x => x.textContent = i < 0 ? '★ Saved' : '☆ Save leaf');
+    persist(); document.querySelectorAll(`[data-save="${n}"]`).forEach(x => { x.textContent = i < 0 ? '★ Saved' : '☆ Save'; x.classList.toggle('on', i < 0) });
     if (!$('#v-saved').hidden) renderSaved();
   } else if (b.dataset.copy) {
     const k = K[+b.dataset.copy - 1], c = chapterOf(k.n);
-    const txt = `Thirukkural ${k.n} · ${c.en}\n${k.l1}\n${k.l2}\n\n${k.t1}\n${k.t2}\n\n${k.x}\n\nFound with Kural for the World`;
+    const txt = `Thirukkural ${k.n} · ${c.en}\n${k.l1}\n${k.l2}\n\n${k.t1}\n${k.t2}\n\n${k.x}\n\nFound with Kural for the World · ${location.origin}/#kural-${k.n}`;
     try { await navigator.clipboard.writeText(txt); toast('Copied, ready to share') } catch (err) { toast('Copy was blocked here') }
   } else if (b.dataset.say && (voice || hasSpeech)) {
-    const k = K[+b.dataset.say - 1], old = b.textContent; b.textContent = '… loading voice'; b.disabled = true;
+    const k = K[+b.dataset.say - 1], old = b.textContent; b.textContent = '… Loading'; b.disabled = true;
     try {
       let done = false;
       if (voice && sarvamOK) {
@@ -400,7 +643,7 @@ document.addEventListener('click', async e => {
       }
     } catch (err) { toast(err.message || 'Voice not available') } finally { b.textContent = old; b.disabled = false }
   } else if (b.dataset.tr) {
-    const k = K[+b.dataset.tr - 1], box = b.closest('.card').querySelector('.tr');
+    const k = K[+b.dataset.tr - 1], box = b.closest('.kcard').querySelector('.tr');
     b.disabled = true;
     try { box.textContent = (await api('translate', { text: k.x, target: LCODE[LANG()] })).text; box.hidden = false } catch (err) { toast(err.message) } finally { b.disabled = false }
   }
@@ -415,9 +658,9 @@ async function load() {
   K = d.kurals; CH = d.chapters; BOOKS = d.books;
   $('#loadBox').hidden = true;
   const now = new Date(), day = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(2026, 0, 1)) / 864e5);
-  const today = K[((day % 1330) + 1330) % 1330];
-  $('#answer').innerHTML = `<h2>Today's leaf</h2><p class="muted">Kural of the day. Ask about your own situation above for a Kural chosen for you.</p>` + card(today);
-  persist(); setMode(); route();
+  todayN = ((day % 1330) + 1330) % 1330 + 1;
+  $('#answer').innerHTML = `<div class="slabel"><span class="lbl">Today's leaf</span><span class="r">Kural of the day</span></div><div class="ahead"><h2>${esc(chapterOf(todayN).en)}</h2><p class="for">Ask about your own situation above for a Kural chosen for you.</p></div><div class="in">` + card(K[todayN - 1]) + `</div>`;
+  renderPromo(); persist(); setMode(); route();
 }
 load().catch(err => { $('#loadTxt').textContent = 'Could not open the Kural data (' + err.message + '). Please reload the page.' });
 route();
@@ -476,6 +719,7 @@ async function toggleMic() {
   rec.start(); btn.classList.add('rec'); btn.textContent = '■ Stop'; st.textContent = 'Recording… speak your situation, then tap Stop (30 seconds max).';
   recTimer = setTimeout(() => rec && rec.stop(), 30000);
 }
+
 $('#mic').addEventListener('click', toggleMic);
 $('#lang').addEventListener('change', () => { try { localStorage.setItem('kftw-lang', LANG()) } catch (e) {} ; document.querySelectorAll('[data-tr]').forEach(x => x.hidden = !(voice && LANG() !== 'en')) });
 try { const l = localStorage.getItem('kftw-lang'); if (l && LCODE[l]) $('#lang').value = l } catch (e) {}
@@ -487,7 +731,7 @@ try { const l = localStorage.getItem('kftw-lang'); if (l && LCODE[l]) $('#lang')
   } catch (e) { ai = voice = false }
   setMode();
   if (voice || hasSpeech) document.querySelectorAll('[data-say]').forEach(x => x.hidden = false);
-  if (voice) { document.querySelectorAll('[data-say]').forEach(x => x.hidden = false); if (navigator.mediaDevices && window.MediaRecorder) $('#mic').hidden = false; $('#lang').dispatchEvent(new Event('change')) }
+  if (voice) { if (navigator.mediaDevices && window.MediaRecorder) { $('#mic').hidden = false; $('#railMic').hidden = false } $('#lang').dispatchEvent(new Event('change')) }
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
