@@ -1,4 +1,4 @@
-// POST /api/translate-batch {texts:[...], target:"ta-IN"} → {texts:[...]} translated from English by Sarvam AI.
+// POST /api/translate-batch {texts:[...], target:"ta-IN"} → {texts:[...]} translated from English (language model first, Sarvam AI as backup).
 // Used to build the interface translations in i18n/*.json, and to translate several short texts at once.
 import { body, send, limited, translate, translateLLM } from './_lib.js';
 
@@ -21,25 +21,15 @@ export default async function handler(req, res) {
   texts.forEach((t, i) => { const len = cur.reduce((a, j) => a + texts[j].length + 1, 0); if (cur.length && len + t.length > 850) { chunks.push(cur); cur = [] } cur.push(i) });
   if (cur.length) chunks.push(cur);
   const out = new Array(texts.length).fill(null);
-  let sarvamDown = false;
   try {
-    await pool(chunks, 4, async idx => {
-      if (idx.length > 1) {
-        try {
-          const lines = (await translate(idx.map(i => texts[i].replace(/\n/g, ' ')).join('\n'), b.target)).split('\n').map(s => s.trim()).filter(Boolean);
-          if (lines.length === idx.length) { idx.forEach((i, k) => out[i] = lines[k]); return }
-        } catch (e) { console.error('[tbatch chunk]', e.message); if (e.status === 402 || e.status === 403 || e.status === 429) sarvamDown = true }
-        if (sarvamDown) return;
-      }
-      if (sarvamDown) return;
-      await pool(idx, 3, async i => { if (sarvamDown) return; try { out[i] = await translate(texts[i], b.target) } catch (e) { out[i] = null; if (e.status === 402 || e.status === 403 || e.status === 429) sarvamDown = true } });
-    });
-    // Whatever Sarvam could not translate (for example when it is out of credits) goes to the language model.
-    const miss = out.map((v, i) => v ? -1 : i).filter(i => i >= 0);
-    for (let i = 0; i < miss.length; i += 40) {
-      const part = miss.slice(i, i + 40);
-      try { const tr = await translateLLM(part.map(k => texts[k]), b.target); part.forEach((k, j) => out[k] = tr[j] || null) } catch (e) { console.error('[tbatch llm]', e.message) }
+    // Free language model first, to save Sarvam credits; Sarvam only for anything it could not do.
+    for (let i = 0; i < texts.length; i += 40) {
+      const idx = texts.map((_, k) => k).slice(i, i + 40);
+      try { const tr = await translateLLM(idx.map(k => texts[k]), b.target); idx.forEach((k, j) => out[k] = tr[j] || null) } catch (e) { console.error('[tbatch llm]', e.message) }
     }
+    const miss = out.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    let sarvamDown = false;
+    await pool(miss, 3, async i => { if (sarvamDown) return; try { out[i] = await translate(texts[i], b.target) } catch (e) { if (e.status === 402 || e.status === 403 || e.status === 429) sarvamDown = true } });
     return send(res, 200, { texts: out });
   } catch (e) {
     console.error('[tbatch]', e.message);

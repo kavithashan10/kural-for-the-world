@@ -9,10 +9,8 @@ export default async function handler(req, res) {
   const b = await body(req);
   const text = String(b.text || '').trim();
   if (!text || !CODES.has(b.target)) return send(res, 400, { error: 'Need text and a supported target language.' });
+  // Free language model first, to save Sarvam credits; Sarvam only as a backup.
+  try { const r = (await translateLLM([text], b.target))[0]; if (r) return send(res, 200, { text: r }) } catch (e) { console.error('[translate llm]', e.message) }
   try { return send(res, 200, { text: await translate(text, b.target) }) }
-  catch (e) {
-    console.error('[translate]', e.message);
-    try { return send(res, 200, { text: (await translateLLM([text], b.target))[0] }) }
-    catch (e2) { console.error('[translate llm]', e2.message); return send(res, 502, { error: 'Translation is not available right now.' }) }
-  }
+  catch (e) { console.error('[translate]', e.message); return send(res, 502, { error: 'Translation is not available right now.' }) }
 }
