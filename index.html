@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://kural-for-the-world.vercel.app/">
 <meta property="og:image" content="https://kural-for-the-world.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kural for the World logo beside a parrot on palm-leaf manuscripts">
+<meta property="og:image:alt" content="Kural for the World emblem beside a painted portrait of the poet-sage Thiruvalluvar writing on a palm leaf">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kural-for-the-world.vercel.app/og-image.png">
 <meta name="description" content="Tell us your situation. Get the Thirukkural that fits, explained in your language.">
@@ -27,7 +27,7 @@
 <style>
 /* VOICE calm, warm, reverent learning tool: a well-made book with a temple-maroon binding
    IDEA a palm-leaf manuscript kept in a maroon and gold temple cover: maroon frame, ivory pages, gold for every action
-   PICTURE the maroon hero with a realistic scene of Kili the parrot on palm-leaf manuscripts by an oil lamp; the palm-leaf emblem logo; palm-leaf Kural strips on ivory pages
+   PICTURE the maroon hero with a painted portrait of Thiruvalluvar writing on a palm leaf (Kili's scene on other views); the palm-leaf emblem logo; palm-leaf Kural strips on ivory pages
    COLOUR warm ivory ground, maroon #6e1023 frame, gold #e8a33d actions, light gold on maroon, palm-leaf ochre; kumkum red only for the leaf string and errors
    TYPE DM Serif Display headings + Georgia reading + Fira Sans UI + Fira Mono indexes + Noto Serif Tamil
    LAYOUT masthead, maroon nav, hero, then two-thirds content beside a one-third rail; below 760px one column, rail last */
@@ -104,7 +104,8 @@ select{min-height:44px;border:1px solid var(--hair);border-radius:6px;background
 .box .ta{display:block;font:600 clamp(18px,2.2vw,22px)/1.5 var(--ta);color:var(--lgold);margin-top:8px}
 .tag{font:400 18px/1.55 var(--serif);color:#f3e6d6;max-width:52ch;margin:14px 0 18px}
 .herogo{display:flex;align-items:center;gap:12px;font:500 15px/1.2 var(--ui);color:var(--lgold)}
-.hero{grid-template-columns:minmax(0,1fr)!important;min-height:360px;background:linear-gradient(90deg,#4a0a18 0%,#5a0d1ef2 34%,#5a0d1e8c 58%,#5a0d1e00 80%),url(brand/kili-scene.jpg) 100% 14%/cover no-repeat,#2a0a10}
+.hero{grid-template-columns:minmax(0,1fr)!important;min-height:360px;background:linear-gradient(90deg,#4a0a18 0%,#5a0d1ef2 34%,#5a0d1e8c 58%,#5a0d1e00 80%),url(brand/valluvar-scene.jpg) 100% 18%/cover no-repeat,#3a0712}
+body[data-v=browse] .hero,body[data-v=quiz] .hero,body[data-v=saved] .hero{background:linear-gradient(90deg,#4a0a18 0%,#5a0d1ef2 34%,#5a0d1e8c 58%,#5a0d1e00 80%),url(brand/kili-scene.jpg) 100% 14%/cover no-repeat,#2a0a10}
 .hero>div:first-child{max-width:620px}
 .scene{display:none}
 
@@ -143,6 +144,8 @@ textarea:focus{border-color:var(--gold)}
 .leaf::before{content:"";position:absolute;left:clamp(22px,3vw,34px);top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--card);box-shadow:inset 0 2px 3px #0006,0 0 0 3px #a4732a}
 .leaf::after{content:"";position:absolute;left:clamp(28px,3.5vw,40px);top:0;bottom:50%;width:3px;background:var(--kumkum);opacity:.8}
 .leaf .ta{font:600 clamp(18px,2.3vw,25px)/1.65 var(--ta);text-shadow:0 1px 0 #fff8,0 -1px 0 #5a32082e;margin:0}
+.sig{margin:8px 6px 0;text-align:right;font:italic 15px/1.4 var(--serif);color:var(--muted)}
+.sig .tamil{font-style:normal}
 .spec{margin:0;padding:6px 16px 10px}
 .spec>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--hair)}
 .spec>div:first-child{border-top:0}
@@ -204,6 +207,10 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
 .rinfo{padding:0 0 6px}
 .rinfo p{margin:0;padding:10px 16px 0;font:16px/1.55 var(--serif);color:var(--ink)}
 .rinfo p:last-child{padding-bottom:12px}
+.vrow{display:flex;gap:12px;align-items:flex-start;padding:12px 16px 0}
+.vrow img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--gold)}
+.vrow p{padding:0!important;margin:0}
+.rinfo .note{font:13px/1.4 var(--ui);color:var(--muted)}
 .promo{padding:18px;background:#f7e9c8;border:1px solid #ead49f;border-radius:10px}
 .promo .box{font-size:28px;color:var(--maroon)}
 .promo .ta{font:600 16px/1.7 var(--ta);margin:10px 0 6px;color:var(--wine)}
@@ -226,7 +233,8 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
 @media(max-width:760px){
   .body{grid-template-columns:minmax(0,1fr)}
   .rail{position:static}
-  .hero{background:linear-gradient(180deg,#4a0a18e6,#5a0d1ef2),url(brand/kili-scene-1200.jpg) 70% center/cover no-repeat,#2a0a10;min-height:0}
+  .hero{background:linear-gradient(180deg,#4a0a18e6,#5a0d1ef2),url(brand/valluvar-scene-1200.jpg) 78% 20%/cover no-repeat,#3a0712;min-height:0}
+  body[data-v=browse] .hero,body[data-v=quiz] .hero,body[data-v=saved] .hero{background:linear-gradient(180deg,#4a0a18e6,#5a0d1ef2),url(brand/kili-scene-1200.jpg) 70% center/cover no-repeat,#2a0a10}
   .stats{display:none}.bubble{margin-bottom:14px;font-size:14px}
   .menu{display:inline-flex}
   .logo b span{display:none}
@@ -245,7 +253,7 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
 <body data-v="ask">
 <div class="shell">
   <div class="mast">
-    <div class="kili"><img src="brand/emblem-256.png" alt="Kural for the World emblem: a palm-leaf manuscript around a globe with Kili the parrot" width="72" height="72">
+    <div class="kili"><img src="brand/emblem-256.png" alt="Kural for the World emblem: Thiruvalluvar writing, inside a palm-leaf ring around a globe, with Kili the parrot" width="72" height="72">
       <p class="bubble" id="bubble"><span class="tamil">வணக்கம்!</span> I'm Kili. Tell me what's on your mind and I'll find the Kural for it.</p></div>
     <div class="stats"><span class="stat"><b>1,330</b> couplets</span><span class="stat"><b>133</b> chapters</span><span class="stat"><b>3</b> books</span></div>
   </div>
@@ -333,6 +341,12 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
         <button type="button" class="slab" id="railQuiz"><span class="ic">✓</span>Play the quiz</button>
         <button type="button" class="slab" id="installRail"><span class="ic">⤓</span>Install the app</button>
       </div>
+      <div class="plate cham rinfo valluvar">
+        <div class="slabel"><span class="lbl">Who was Thiruvalluvar?</span></div>
+        <div class="vrow"><img src="brand/valluvar-face.jpg" alt="Painted portrait of Thiruvalluvar, a sage with a white beard and topknot" width="96" height="96"><p><b>Thiruvalluvar</b> (<span class="tamil">திருவள்ளுவர்</span>) is the poet-sage who wrote the Thirukkural, somewhere between about 300 BCE and 500 CE. Almost nothing certain is known of his life; his work is his biography.</p></div>
+        <p>Tamil Nadu honours him on <b>Thiruvalluvar Day</b> each January, and a 133-foot statue of him, one foot for each chapter, stands in the sea at Kanyakumari.</p>
+        <p class="note">Portrait: an artist's impression in the traditional style.</p>
+      </div>
       <div class="plate cham rinfo" id="about">
         <div class="slabel"><span class="lbl">What is the Thirukkural?</span></div>
         <p>A Tamil book of ethics written by <b>Thiruvalluvar</b> about 2,000 years ago: 1,330 two-line couplets in 133 chapters, across three books on virtue, wealth and love.</p>
@@ -419,7 +433,7 @@ const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.ad
 const pad = n => String(n).padStart(4, '0');
 
 function leaf(k, big) {
-  return `<div class="leafwrap"><div class="leaf${big ? ' new' : ''}"><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p></div></div>`;
+  return `<div class="leafwrap"><div class="leaf${big ? ' new' : ''}"><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p></div><p class="sig">— Thiruvalluvar · <span class="tamil">திருவள்ளுவர்</span>, Thirukkural ${k.n}</p></div>`;
 }
 function card(k, opts = {}) {
   const c = chapterOf(k.n), b = bookOf(c), on = saved.includes(k.n);
@@ -618,7 +632,7 @@ document.addEventListener('click', async e => {
     if (!$('#v-saved').hidden) renderSaved();
   } else if (b.dataset.copy) {
     const k = K[+b.dataset.copy - 1], c = chapterOf(k.n);
-    const txt = `Thirukkural ${k.n} · ${c.en}\n${k.l1}\n${k.l2}\n\n${k.t1}\n${k.t2}\n\n${k.x}\n\nFound with Kural for the World · ${location.origin}/#kural-${k.n}`;
+    const txt = `Thirukkural ${k.n} · ${c.en}\n${k.l1}\n${k.l2}\n\n${k.t1}\n${k.t2}\n\n${k.x}\n\n— Thiruvalluvar (திருவள்ளுவர்), Thirukkural ${k.n}\n\nFound with Kural for the World · ${location.origin}/#kural-${k.n}`;
     try { await navigator.clipboard.writeText(txt); toast('Copied, ready to share') } catch (err) { toast('Copy was blocked here') }
   } else if (b.dataset.say && (voice || hasSpeech)) {
     const k = K[+b.dataset.say - 1], old = b.textContent; b.textContent = '… Loading'; b.disabled = true;
