@@ -457,7 +457,7 @@ function card(k, opts = {}) {
   const c = chapterOf(k.n), b = bookOf(c), on = saved.includes(k.n);
   const meaning = UI === 'ta'
     ? `<div><dt>${esc(t('spec.meaningTa'))}</dt><dd class="tamil" lang="ta">${esc(k.mv)}</dd></div>`
-    : `<div><dt>${esc(t('spec.meaning'))}</dt><dd><span lang="en">${esc(k.x)}</span><div class="tr" data-k="${k.n}" ${isLocal() && voice ? '' : 'hidden'}>…</div></dd></div>`;
+    : `<div><dt>${esc(t('spec.meaning'))}</dt><dd><span lang="en">${esc(k.x)}</span><div class="tr" data-k="${k.n}" ${isLocal() && (voice || ai) ? '' : 'hidden'}>…</div></dd></div>`;
   return `<article class="paper kcard">
   <div class="kbar"><span class="mono">${esc(t('kural'))} ${pad(k.n)} · ${c.n}/133</span>
     <div class="chips">
@@ -481,7 +481,7 @@ const krow = k => { const c = chapterOf(k.n); return `<button type="button" clas
 // Fill the translated meaning boxes (Hindi, Telugu, ...) from Sarvam, a few at a time, cached per language.
 const MCACHE = {};
 async function fillMeanings(root) {
-  if (!isLocal() || !voice) return;
+  if (!isLocal() || !(voice || ai)) return;
   const boxes = [...root.querySelectorAll('.tr[data-k]')].filter(b => !b.dataset.done);
   if (!boxes.length) return;
   const lang = UI, cache = MCACHE[lang] = MCACHE[lang] || {};
@@ -816,7 +816,7 @@ $('#mic').addEventListener('click', toggleMic);
   setMode();
   if (voice || hasSpeech) document.querySelectorAll('[data-say]').forEach(x => x.hidden = false);
   if (voice) { if (navigator.mediaDevices && window.MediaRecorder) { $('#mic').hidden = false; $('#railMic').hidden = false } }
-  if (K.length && isLocal() && voice) setUI(UI, true);
+  if (K.length && isLocal() && (voice || ai)) setUI(UI, true);
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

@@ -121,6 +121,20 @@ export async function translate(text, target) {
   return j.translated_text || '';
 }
 
+// ---------- translation fallback: the language model, when Sarvam is unavailable (e.g. out of credits) ----------
+const LNAMES = { 'ta-IN': 'Tamil', 'hi-IN': 'Hindi', 'te-IN': 'Telugu', 'ml-IN': 'Malayalam', 'kn-IN': 'Kannada', 'bn-IN': 'Bengali', 'mr-IN': 'Marathi', 'gu-IN': 'Gujarati', 'pa-IN': 'Punjabi', 'od-IN': 'Odia' };
+export async function translateLLM(texts, target) {
+  const lang = LNAMES[target]; if (!lang) throw new Error('unsupported language');
+  if (env('MOCK_AI')) return texts.map(x => '[' + target + '*] ' + x);
+  const r = await llm(`Translate each English string in this JSON array into natural, simple ${lang} (in ${lang} script) for a mobile app about the Thirukkural.
+Rules: keep placeholders like {n} {b} {p} {a} exactly; keep numbers; write the names Thiruvalluvar, Valluvar, Thirukkural and Kural in ${lang} script; "leaf" means a palm-leaf manuscript page (in Tamil: ஓலை); keep emoji; do not add explanations.
+Strings: ${JSON.stringify(texts)}
+Reply with JSON only: {"t":[...same number of strings, same order...]}`);
+  const out = r.json.t;
+  if (!Array.isArray(out) || out.length !== texts.length) throw new Error('translation count mismatch');
+  return out.map(x => String(x || ''));
+}
+
 // ---------- mock mode for local testing (MOCK_AI=1) ----------
 function mockLLM(prompt) {
   const fail = env('MOCK_FAIL');
