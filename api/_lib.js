@@ -127,7 +127,7 @@ export async function translateLLM(texts, target) {
   const lang = LNAMES[target]; if (!lang) throw new Error('unsupported language');
   if (env('MOCK_AI')) return texts.map(x => '[' + target + '*] ' + x);
   const r = await llm(`Translate each English string in this JSON array into natural, simple ${lang} (in ${lang} script) for a mobile app about the Thirukkural.
-Rules: keep placeholders like {n} {b} {p} {a} exactly; keep numbers; write the names Thiruvalluvar, Valluvar, Thirukkural and Kural in ${lang} script; "leaf" means a palm-leaf manuscript page (in Tamil: ஓலை); keep emoji; do not add explanations.
+Rules: keep placeholders like {n} {b} {p} {a} exactly; keep numbers; write the names Thiruvalluvar, Valluvar, Thirukkural and Kural in ${lang} script; the word "leaf" always means a palm-leaf manuscript page, so use the ${lang} word for a palm-leaf manuscript, never the word for a tree leaf; use only ${lang} script, never mix in another Indian script; keep emoji; do not add explanations.
 Strings: ${JSON.stringify(texts)}
 Reply with JSON only: {"t":[...same number of strings, same order...]}`);
   const out = r.json.t;
