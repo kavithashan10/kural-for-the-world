@@ -4,10 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kural for the World</title>
-<meta name="claude:search" content="An app that finds the Thirukkural couplet for your life situation and explains it, for people who don't read Tamil. Styled in temple maroon and gold with ivory book pages, palm-leaf Kural strips and a pixel parrot guide. Includes browse by chapter, a quiz and saved Kurals.">
+<meta name="claude:search" content="An app that finds the Thirukkural couplet for your life situation and explains it, for people who don't read Tamil. Styled in temple maroon and gold with ivory book pages, palm-leaf Kural strips, a palm-leaf-and-globe emblem and a parrot guide. Includes browse by chapter, a quiz and saved Kurals.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kural for the World">
+<meta property="og:title" content="Kural for the World · உலகுக்கு ஒரு குறள்">
+<meta property="og:description" content="Tell us your situation. Get the Thirukkural that fits, explained in your language.">
+<meta property="og:url" content="https://kural-for-the-world.vercel.app/">
+<meta property="og:image" content="https://kural-for-the-world.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kural for the World logo beside a parrot on palm-leaf manuscripts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kural-for-the-world.vercel.app/og-image.png">
+<meta name="description" content="Tell us your situation. Get the Thirukkural that fits, explained in your language.">
 <meta name="theme-color" content="#6e1023">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +27,7 @@
 <style>
 /* VOICE calm, warm, reverent learning tool: a well-made book with a temple-maroon binding
    IDEA a palm-leaf manuscript kept in a maroon and gold temple cover: maroon frame, ivory pages, gold for every action
-   PICTURE the maroon hero with the tied palm-leaf bundle; the palm-leaf Kural strip on each ivory page; Kili the pixel parrot guide
+   PICTURE the maroon hero with a realistic scene of Kili the parrot on palm-leaf manuscripts by an oil lamp; the palm-leaf emblem logo; palm-leaf Kural strips on ivory pages
    COLOUR warm ivory ground, maroon #6e1023 frame, gold #e8a33d actions, light gold on maroon, palm-leaf ochre; kumkum red only for the leaf string and errors
    TYPE DM Serif Display headings + Georgia reading + Fira Sans UI + Fira Mono indexes + Noto Serif Tamil
    LAYOUT masthead, maroon nav, hero, then two-thirds content beside a one-third rail; below 760px one column, rail last */
@@ -41,7 +53,7 @@ button,select,textarea{font:inherit;color:inherit}
 /* masthead */
 .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:14px 0 10px}
 .kili{display:flex;align-items:flex-end;gap:10px}
-.kili svg{width:60px;height:60px;image-rendering:pixelated;flex:none}
+.kili img{width:72px;height:72px;flex:none;filter:drop-shadow(0 3px 4px #5a320833)}
 .bubble{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--hair);border-radius:10px;padding:8px 12px;font:15px/1.4 var(--serif);margin-bottom:20px;max-width:340px}
 .bubble::before{content:"";position:absolute;left:-8px;bottom:12px;width:14px;height:14px;background:var(--card);border-left:1px solid var(--hair);border-bottom:1px solid var(--hair);transform:rotate(45deg)}
 .stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:6px}
@@ -51,7 +63,8 @@ button,select,textarea{font:inherit;color:inherit}
 /* navigation */
 .navbar{display:flex;align-items:center;gap:6px;padding:6px 10px;min-height:58px;border-radius:10px 10px 0 0}
 .logo{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;padding:4px 10px 4px 4px;flex:none}
-.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--leaf);color:var(--wine);font:700 15px/1 var(--ta);font-style:normal;box-shadow:inset 0 -2px 0 var(--leafd)}
+.logo .em{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--gold);flex:none}.logo .em img{width:40px;height:40px}
+.logo b span{font-size:.8em;color:var(--lgold)}
 .logo b{font:22px/1 var(--head);font-weight:400;letter-spacing:.01em}
 .navlinks{display:flex;gap:2px;margin-left:14px;flex-wrap:wrap}
 .navlinks a{color:var(--lgold);text-decoration:none;font:500 15px/1 var(--ui);padding:0 14px;min-height:46px;display:inline-flex;align-items:center;border-bottom:2px solid #0000}
@@ -91,7 +104,9 @@ select{min-height:44px;border:1px solid var(--hair);border-radius:6px;background
 .box .ta{display:block;font:600 clamp(18px,2.2vw,22px)/1.5 var(--ta);color:var(--lgold);margin-top:8px}
 .tag{font:400 18px/1.55 var(--serif);color:#f3e6d6;max-width:52ch;margin:14px 0 18px}
 .herogo{display:flex;align-items:center;gap:12px;font:500 15px/1.2 var(--ui);color:var(--lgold)}
-.bundle{width:100%;height:auto;filter:drop-shadow(0 8px 10px #0000004d)}
+.hero{grid-template-columns:minmax(0,1fr)!important;min-height:360px;background:linear-gradient(90deg,#4a0a18 0%,#5a0d1ef2 34%,#5a0d1e8c 58%,#5a0d1e00 80%),url(brand/kili-scene.jpg) 100% 14%/cover no-repeat,#2a0a10}
+.hero>div:first-child{max-width:620px}
+.scene{display:none}
 
 /* body grid */
 .body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;margin:18px 0}
@@ -207,13 +222,15 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--wine);color:#fff;padding:10px 16px;border-radius:8px;font:14px/1.4 var(--ui);opacity:0;pointer-events:none;transition:opacity .2s;max-width:min(92vw,520px)}
 .toast.on{opacity:1}
 
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) 200px}.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:92px}}
+@media(max-width:900px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:92px}}
 @media(max-width:760px){
   .body{grid-template-columns:minmax(0,1fr)}
   .rail{position:static}
-  .hero{grid-template-columns:minmax(0,1fr)}.bundle{display:none}
+  .hero{background:linear-gradient(180deg,#4a0a18e6,#5a0d1ef2),url(brand/kili-scene-1200.jpg) 70% center/cover no-repeat,#2a0a10;min-height:0}
   .stats{display:none}.bubble{margin-bottom:14px;font-size:14px}
   .menu{display:inline-flex}
+  .logo b span{display:none}
+  .navtools .chip-amber{padding:0 10px}
   .navlinks{display:none;width:100%;margin:6px 0 0;order:3}
   .navbar.open .navlinks{display:flex;flex-direction:column}
   .navbar{flex-wrap:wrap}
@@ -228,13 +245,13 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
 <body data-v="ask">
 <div class="shell">
   <div class="mast">
-    <div class="kili"><svg id="kili" viewBox="0 0 16 16" role="img" aria-label="Kili the parrot, your guide" shape-rendering="crispEdges"></svg>
+    <div class="kili"><img src="brand/emblem-256.png" alt="Kural for the World emblem: a palm-leaf manuscript around a globe with Kili the parrot" width="72" height="72">
       <p class="bubble" id="bubble"><span class="tamil">வணக்கம்!</span> I'm Kili. Tell me what's on your mind and I'll find the Kural for it.</p></div>
     <div class="stats"><span class="stat"><b>1,330</b> couplets</span><span class="stat"><b>133</b> chapters</span><span class="stat"><b>3</b> books</span></div>
   </div>
 
   <header class="carbon navbar cham" id="navbar">
-    <a class="logo" href="#ask" aria-label="Kural for the World, home"><i>கு</i><b>KURAL</b></a>
+    <a class="logo" href="#ask" aria-label="Kural for the World, home"><span class="em"><img src="brand/emblem-256.png" alt="" width="40" height="40"></span><b>Kural <span>for the World</span></b></a>
     <nav class="navlinks" aria-label="Sections">
       <a href="#ask" data-v="ask">Ask Valluvar</a><a href="#browse" data-v="browse">Browse</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#saved" data-v="saved">My leaves<small id="savedN"></small></a>
     </nav>
@@ -250,19 +267,7 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
       <p class="tag" id="heroTag">Bring a real situation or a hard decision. Thiruvalluvar's 2,000-year-old couplets, read in Tamil and understood in your language, answer it.</p>
       <div class="herogo"><button type="button" class="arrow" id="heroGo" aria-label="Start">›</button><span id="heroGoTxt">Describe your situation</span></div>
     </div>
-    <svg class="bundle" viewBox="0 0 260 190" role="img" aria-label="A bundle of palm-leaf manuscripts tied with string">
-      <defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58f"/><stop offset="1" stop-color="#c9974a"/></linearGradient>
-      <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4b22"/><stop offset="1" stop-color="#5a2c10"/></linearGradient></defs>
-      <rect x="8" y="140" width="244" height="22" rx="6" fill="url(#wd)"/>
-      <g id="lv"><rect x="14" y="0" width="232" height="15" rx="7.5" fill="url(#lf)" stroke="#a8752e" stroke-width=".8"/></g>
-      <use href="#lv" y="124"/><use href="#lv" y="109" x="3"/><use href="#lv" y="94" x="-2"/><use href="#lv" y="79" x="4"/><use href="#lv" y="64" x="-1"/>
-      <rect x="8" y="40" width="244" height="22" rx="6" fill="url(#wd)"/>
-      <rect x="11" y="43" width="238" height="4" fill="#ffffff2e"/>
-      <path d="M62 30 V172 M198 30 V172" stroke="#f5e6c4" stroke-width="3"/>
-      <path d="M62 30 C 50 10, 30 18, 40 34 M62 30 C 80 8, 96 20, 80 34" fill="none" stroke="#f5e6c4" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="198" cy="34" r="6" fill="#e8a33d"/>
-      <text x="130" y="57" text-anchor="middle" font-family="Noto Serif Tamil,serif" font-size="13" font-weight="700" fill="#f3d58f">திருக்குறள்</text>
-    </svg>
+    <div class="scene" aria-hidden="true"></div>
   </section>
 
   <div class="body">
@@ -345,7 +350,7 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
 
   <footer class="carbon cham foot">
     <div>
-      <h3>Kural for the World</h3>
+      <h3 style="display:flex;align-items:center;gap:12px"><span class="em" style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--bg);flex:none"><img src="brand/emblem-256.png" alt="" width="48" height="48"></span>Kural for the World</h3>
       <p>The Thirukkural by Thiruvalluvar. Text, transliteration and the Tamil commentary of Mu. Varadarasanar from the open <a href="https://github.com/tk120404/thirukkural">tk120404/thirukkural</a> dataset; English verse by G. U. Pope (1886). The "how it applies to you" notes are written by AI (Groq or Gemini); voice and translation by Sarvam AI.</p>
     </div>
     <div>
@@ -371,12 +376,6 @@ async function api(path, payload) {
   return j;
 }
 
-// ---------- Kili, the pixel parrot ----------
-{
-  const MAP = ['......GGGG......', '....GGGGGGG.....', '...GGGGGKWGG....', '...GGGGGGGGRR...', '..GGGGGGGGGRRR..', '..GGGGGGGGGGR...', '..GGLLLLGGGG....', '.GGLLLLLLGGG....', '.GGLLLLLLGGG....', '.GGGLLLLLGG.....', '..GGGLLLGGG.....', '...GGGGGGG......', '....YY..YY......', 'BBBBBBBBBBBBBBBB', '...TT...........', '..TT............'];
-  const COL = { G: '#2fa84f', L: '#8fdc6a', K: '#21242e', W: '#ffffff', R: '#e8402e', Y: '#ecab37', B: '#7a4a22', T: '#1f7a3a' };
-  $('#kili').innerHTML = MAP.flatMap((row, y) => [...row].map((c, x) => COL[c] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${COL[c]}"/>` : '')).join('');
-}
 
 const THEMES = [
   ['Anger', [31,16], 'Someone insulted you in front of others and you want to shout back.', 'angry anger rage temper furious insult shout mad'],

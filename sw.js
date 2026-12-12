@@ -1,6 +1,6 @@
 // Offline support: the page and Kural data are cached; AI and voice calls always go to the network.
-const CACHE = 'kftw-v3';
-const FILES = ['/', '/index.html', '/kurals.json', '/manifest.webmanifest', '/icon.svg', '/icon-192.png'];
+const CACHE = 'kftw-v4';
+const FILES = ['/', '/index.html', '/kurals.json', '/manifest.webmanifest', '/icon-192.png', '/favicon-48.png', '/brand/emblem-256.png', '/brand/kili-scene.jpg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
