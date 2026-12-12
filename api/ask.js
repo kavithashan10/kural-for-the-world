@@ -37,7 +37,7 @@ Candidate Thirukkural couplets, grouped by chapter (number: English meaning):
 ${cands}
 Choose the single best Kural for their decision, and two others from the list that add a different angle.
 Then write in simple, warm ${language}:
-- value: the virtue the chosen Kural teaches, as a short name of at most 5 words, with no Tamil words and no brackets (the app adds the chapter's own Tamil title)
+- value: the virtue the chosen Kural teaches, as a short name in ${language} of at most 5 words, with no brackets (the app adds the chapter's own Tamil title)
 - application: 3 to 4 sentences linking the Kural's meaning to their exact situation; do not quote or rewrite the Kural itself
 - advice: one or two concrete next steps
 - reflect: one short question for them to think about
@@ -50,10 +50,12 @@ Reply with JSON only: {"primary":n,"related":[n,n],"value":"","application":"","
     const clip = (s, n) => String(s || '').slice(0, n);
     // The Tamil name always comes from the book itself: the chapter title of the chosen Kural.
     const ch = chapters[Math.floor((primary - 1) / 10)];
-    const name = clip(g.value, 80).replace(/\s*\(.*?\)\s*/g, ' ').replace(/[\u0B80-\u0BFF]+/g, '').replace(/\s+/g, ' ').trim() || ch.en;
+    let name = clip(g.value, 80).replace(/\s*\(.*?\)\s*/g, ' ');
+    if (code !== 'ta') name = name.replace(/[\u0B80-\u0BFF]+/g, '');
+    name = name.replace(/\s+/g, ' ').trim() || (code === 'ta' ? ch.ta : ch.en);
     return send(res, 200, {
       primary, related, chapters: chs, chapterEn: ch.en, chapterTa: ch.ta,
-      value: `${name} (${ch.ta})`, application: clip(g.application, 1200), advice: clip(g.advice, 600), reflect: clip(g.reflect, 300),
+      value: code === 'ta' && name === ch.ta ? name : `${name} (${ch.ta})`, application: clip(g.application, 1200), advice: clip(g.advice, 600), reflect: clip(g.reflect, 300),
       safety: !!r1.json.safety, provider: r2.provider, lang: code,
     });
   } catch (e) {
