@@ -71,7 +71,10 @@ button,select,textarea{font:inherit;color:inherit}
 .navlinks a:hover{color:#fff}
 .navlinks a[aria-current=page]{color:#fff;border-bottom-color:var(--gold)}
 .navlinks small{color:var(--gold);margin-left:4px;font-weight:600}
-.navtools{margin-left:auto;display:flex;gap:6px}
+.navtools{margin-left:auto;display:flex;gap:6px;align-items:center}
+.langsel{display:inline-flex;align-items:center;gap:4px;background:#ffffff14;border:1px solid #f3d58f80;border-radius:6px;padding:0 4px 0 10px;min-height:40px;color:var(--lgold)}
+.langsel select{background:transparent;border:0;color:#fff8ec;min-height:38px;font:500 15px/1 var(--ui);padding:0 4px;cursor:pointer}
+.langsel select option{color:var(--ink)}
 .menu{display:none;align-items:center}
 .sub{display:flex;flex-wrap:wrap;background:var(--cream);border:1px solid var(--hair);border-top:0;border-radius:0 0 10px 10px;padding:0 6px}
 .sub button,.sub a{background:none;border:0;color:var(--maroon);font:500 14px/1 var(--ui);padding:0 12px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -239,6 +242,7 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
   .menu{display:inline-flex}
   .logo b span{display:none}
   .navtools .chip-amber{padding:0 10px}
+  .navtools .today{display:none}
   .navlinks{display:none;width:100%;margin:6px 0 0;order:3}
   .navbar.open .navlinks{display:flex;flex-direction:column}
   .navbar{flex-wrap:wrap}
@@ -254,19 +258,19 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
 <div class="shell">
   <div class="mast">
     <div class="kili"><img src="brand/emblem-256.png" alt="Kural for the World emblem: Thiruvalluvar writing, inside a palm-leaf ring around a globe, with Kili the parrot" width="72" height="72">
-      <p class="bubble" id="bubble"><span class="tamil">வணக்கம்!</span> I'm Kili. Tell me what's on your mind and I'll find the Kural for it.</p></div>
-    <div class="stats"><span class="stat"><b>1,330</b> couplets</span><span class="stat"><b>133</b> chapters</span><span class="stat"><b>3</b> books</span></div>
+      <p class="bubble" id="bubble">Vanakkam! I'm Kili. Tell me what's on your mind and I'll find the Kural for it.</p></div>
+    <div class="stats"><span class="stat"><b>1,330</b> <span data-i18n="stat.couplets">couplets</span></span><span class="stat"><b>133</b> <span data-i18n="stat.chapters">chapters</span></span><span class="stat"><b>3</b> <span data-i18n="stat.books">books</span></span></div>
   </div>
 
   <header class="carbon navbar cham" id="navbar">
     <a class="logo" href="#ask" aria-label="Kural for the World, home"><span class="em"><img src="brand/emblem-256.png" alt="" width="40" height="40"></span><b>Kural <span>for the World</span></b></a>
     <nav class="navlinks" aria-label="Sections">
-      <a href="#ask" data-v="ask">Ask Valluvar</a><a href="#browse" data-v="browse">Browse</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#saved" data-v="saved">My leaves<small id="savedN"></small></a>
+      <a href="#ask" data-v="ask"><span data-i18n="nav.ask">Ask Valluvar</span></a><a href="#browse" data-v="browse"><span data-i18n="nav.browse">Browse</span></a><a href="#quiz" data-v="quiz"><span data-i18n="nav.quiz">Quiz</span></a><a href="#saved" data-v="saved"><span data-i18n="nav.saved">My leaves</span><small id="savedN"></small></a>
     </nav>
-    <div class="navtools"><button type="button" class="chip-amber" id="todayBtn">Today's Kural</button><button type="button" class="chip-amber menu" id="menuBtn" aria-expanded="false">Menu</button></div>
+    <div class="navtools"><label class="langsel" title="Language"><span aria-hidden="true">🌐</span><select id="uilang" aria-label="Language"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="od">ଓଡ଼ିଆ</option></select></label><button type="button" class="chip-amber today" id="todayBtn" data-i18n="nav.today">Today's Kural</button><button type="button" class="chip-amber menu" id="menuBtn" aria-expanded="false" data-i18n="nav.menu">Menu</button></div>
   </header>
   <div class="sub">
-    <button type="button" data-scroll="about">About the Kural</button><button type="button" data-scroll="how">How it works</button><button type="button" id="installSub">Install app</button><a href="https://github.com/kavithashan10/kural-for-the-world">Source code</a>
+    <button type="button" data-scroll="about" data-i18n="sub.about">About the Kural</button><button type="button" data-scroll="how" data-i18n="sub.how">How it works</button><button type="button" id="installSub" data-i18n="sub.install">Install app</button><a href="https://github.com/kavithashan10/kural-for-the-world" data-i18n="sub.source">Source code</a>
   </div>
 
   <section class="hero plate cham" aria-labelledby="heroTitle">
@@ -282,32 +286,32 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
     <main class="col">
       <section id="v-ask" class="col">
         <form class="plate cham mod askf" id="askForm">
-          <div class="slabel"><span class="lbl">Ask Valluvar</span><span class="r" id="mode"></span></div>
+          <div class="slabel"><span class="lbl" data-i18n="nav.ask">Ask Valluvar</span><span class="r" id="mode"></span></div>
           <div class="in">
             <div class="paper in" style="border-radius:2px">
-              <label class="big" for="sit">What situation are you facing?</label>
-              <textarea id="sit" placeholder="Describe it in your own words, in any language. For example: my colleague took credit for my work, should I complain to my manager or let it go?"></textarea>
+              <label class="big" for="sit" data-i18n="form.label">What situation are you facing?</label>
+              <textarea id="sit" data-i18n-ph="form.ph" placeholder="Describe it in your own words, in any language. For example: my colleague took credit for my work, should I complain to my manager or let it go?"></textarea>
               <div class="row" style="margin-top:12px">
-                <button class="go" id="askBtn" type="submit">Ask Valluvar <span class="disc">›</span></button>
-                <button type="button" class="chip-amber" id="mic" hidden>🎤 Speak</button>
-                <label for="lang" class="lbl" style="color:var(--muted)">Answer in</label>
+                <button class="go" id="askBtn" type="submit"><span data-i18n="form.ask">Ask Valluvar</span> <span class="disc">›</span></button>
+                <button type="button" class="chip-amber" id="mic" hidden>🎤 <span data-i18n="form.speak">Speak</span></button>
+                <label for="lang" class="lbl" style="color:var(--muted)" data-i18n="form.answerIn">Answer in</label>
                 <select id="lang"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="bn">বাংলা</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="od">ଓଡ଼ିଆ</option></select>
               </div>
               <div class="status" id="status" role="status" aria-live="polite"></div>
             </div>
           </div>
-          <div class="slabel"><span class="lbl">Try a real dilemma</span></div>
+          <div class="slabel"><span class="lbl" data-i18n="form.dilemma">Try a real dilemma</span></div>
           <div class="in rows" id="examples"></div>
-          <div class="slabel"><span class="lbl">Or pick a theme</span></div>
+          <div class="slabel"><span class="lbl" data-i18n="form.theme">Or pick a theme</span></div>
           <div class="in chips" id="themes"></div>
         </form>
-        <div id="loadBox" class="plate cham in"><p class="lbl" id="loadTxt" style="margin:0 0 8px">Opening the palm-leaf bundle…</p><div class="load"><i id="loadBar"></i></div></div>
+        <div id="loadBox" class="plate cham in"><p class="lbl" id="loadTxt" style="margin:0 0 8px" data-i18n="load.text">Opening the palm-leaf bundle…</p><div class="load"><i id="loadBar"></i></div></div>
         <div id="answer" class="plate cham"></div>
       </section>
 
       <section id="v-browse" class="col" hidden>
         <div class="plate cham mod">
-          <div class="slabel"><span class="lbl">The three books</span><span class="r">Pick one</span></div>
+          <div class="slabel"><span class="lbl" data-i18n="browse.books">The three books</span><span class="r" data-i18n="browse.pick">Pick one</span></div>
           <div class="tiles" id="books"></div>
           <div class="slabel"><span class="lbl" id="chTitle">Chapters</span><span class="r" id="chCount"></span></div>
           <div class="in rows" id="chlist"></div>
@@ -317,47 +321,47 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
 
       <section id="v-quiz" class="col" hidden>
         <div class="plate cham mod">
-          <div class="slabel"><span class="lbl">Which Kural fits?</span><span class="r">Score <span class="score" id="score">0 / 0</span></span></div>
+          <div class="slabel"><span class="lbl" data-i18n="quiz.title">Which Kural fits?</span><span class="r"><span data-i18n="quiz.score">Score</span> <span class="score" id="score">0 / 0</span></span></div>
           <div class="paper poll" id="quiz" style="margin:14px 14px 0;border-radius:2px"></div>
         </div>
       </section>
 
       <section id="v-saved" class="col" hidden>
         <div class="plate cham mod">
-          <div class="slabel"><span class="lbl">My leaf collection</span><span class="r">Kept in this browser</span></div>
+          <div class="slabel"><span class="lbl" data-i18n="saved.title">My leaf collection</span><span class="r" data-i18n="saved.kept">Kept in this browser</span></div>
           <div class="in rows" id="saved"></div>
         </div>
       </section>
 
       <section id="v-kural" class="col" hidden>
-        <div class="plate cham mod"><div class="slabel"><span class="lbl">Leaf</span></div><div id="one"></div><div class="in"><button type="button" class="raised" onclick="history.back()">‹ Back</button></div></div>
+        <div class="plate cham mod"><div class="slabel"><span class="lbl" data-i18n="leaf.label">Leaf</span></div><div id="one"></div><div class="in"><button type="button" class="raised" onclick="history.back()">‹ <span data-i18n="back">Back</span></button></div></div>
       </section>
     </main>
 
     <aside class="rail" aria-label="Actions and information">
       <div class="slabs">
-        <button type="button" class="slab" id="railAsk"><span class="ic">?</span>Ask about my life</button>
-        <button type="button" class="slab" id="railMic" hidden><span class="ic">🎤</span>Speak my situation</button>
-        <button type="button" class="slab" id="railQuiz"><span class="ic">✓</span>Play the quiz</button>
-        <button type="button" class="slab" id="installRail"><span class="ic">⤓</span>Install the app</button>
+        <button type="button" class="slab" id="railAsk"><span class="ic">?</span><span data-i18n="rail.ask">Ask about my life</span></button>
+        <button type="button" class="slab" id="railMic" hidden><span class="ic">🎤</span><span data-i18n="rail.speak">Speak my situation</span></button>
+        <button type="button" class="slab" id="railQuiz"><span class="ic">✓</span><span data-i18n="rail.quiz">Play the quiz</span></button>
+        <button type="button" class="slab" id="installRail"><span class="ic">⤓</span><span data-i18n="rail.install">Install the app</span></button>
       </div>
       <div class="plate cham rinfo valluvar">
-        <div class="slabel"><span class="lbl">Who was Thiruvalluvar?</span></div>
-        <div class="vrow"><img src="brand/valluvar-face.jpg" alt="Painted portrait of Thiruvalluvar, a sage with a white beard and topknot" width="96" height="96"><p><b>Thiruvalluvar</b> (<span class="tamil">திருவள்ளுவர்</span>) is the poet-sage who wrote the Thirukkural, somewhere between about 300 BCE and 500 CE. Almost nothing certain is known of his life; his work is his biography.</p></div>
-        <p>Tamil Nadu honours him on <b>Thiruvalluvar Day</b> each January, and a 133-foot statue of him, one foot for each chapter, stands in the sea at Kanyakumari.</p>
-        <p class="note">Portrait: an artist's impression in the traditional style.</p>
+        <div class="slabel"><span class="lbl" data-i18n="valluvar.title">Who was Thiruvalluvar?</span></div>
+        <div class="vrow"><img src="brand/valluvar-face.jpg" alt="Painted portrait of Thiruvalluvar, a sage with a white beard and topknot" width="96" height="96"><p data-i18n="valluvar.p1">Thiruvalluvar is the poet-sage who wrote the Thirukkural, somewhere between about 300 BCE and 500 CE. Almost nothing certain is known of his life; his work is his biography.</p></div>
+        <p data-i18n="valluvar.p2">Tamil Nadu honours him on Thiruvalluvar Day each January, and a 133-foot statue of him, one foot for each chapter, stands in the sea at Kanyakumari.</p>
+        <p class="note" data-i18n="valluvar.note">Portrait: an artist's impression in the traditional style.</p>
       </div>
       <div class="plate cham rinfo" id="about">
-        <div class="slabel"><span class="lbl">What is the Thirukkural?</span></div>
-        <p>A Tamil book of ethics written by <b>Thiruvalluvar</b> about 2,000 years ago: 1,330 two-line couplets in 133 chapters, across three books on virtue, wealth and love.</p>
-        <p>It speaks to everyday life without naming any religion or nation, which is why it has been translated into more than 40 languages.</p>
+        <div class="slabel"><span class="lbl" data-i18n="about.title">What is the Thirukkural?</span></div>
+        <p data-i18n="about.p1">A Tamil book of ethics written by Thiruvalluvar about 2,000 years ago: 1,330 two-line couplets in 133 chapters, across three books on virtue, wealth and love.</p>
+        <p data-i18n="about.p2">It speaks to everyday life without naming any religion or nation, which is why it has been translated into more than 40 languages.</p>
       </div>
-      <div class="promo" id="promo"><p class="lbl" style="margin:0">Loading today's leaf…</p></div>
+      <div class="promo" id="promo"><p class="lbl" style="margin:0" data-i18n="promo.loading">Loading today's leaf…</p></div>
       <div class="plate cham rinfo" id="how">
-        <div class="slabel"><span class="lbl">How it works</span></div>
-        <p><b>1.</b> You describe a situation, typed or spoken.</p>
-        <p><b>2.</b> AI picks the fitting Kural by its number. It never writes or edits a Kural; the text comes from the book.</p>
-        <p><b>3.</b> You read it in Tamil with transliteration, translation and meaning, plus a labelled note on how it applies to you.</p>
+        <div class="slabel"><span class="lbl" data-i18n="how.title">How it works</span></div>
+        <p><b>1.</b> <span data-i18n="how.1">You describe a situation, typed or spoken.</span></p>
+        <p><b>2.</b> <span data-i18n="how.2">AI picks the fitting Kural by its number. It never writes or edits a Kural; the text comes from the book.</span></p>
+        <p><b>3.</b> <span data-i18n="how.3">You read it in Tamil with transliteration, translation and meaning, plus a labelled note on how it applies to you.</span></p>
       </div>
     </aside>
   </div>
@@ -365,10 +369,11 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
   <footer class="carbon cham foot">
     <div>
       <h3 style="display:flex;align-items:center;gap:12px"><span class="em" style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--bg);flex:none"><img src="brand/emblem-256.png" alt="" width="48" height="48"></span>Kural for the World</h3>
-      <p>The Thirukkural by Thiruvalluvar. Text, transliteration and the Tamil commentary of Mu. Varadarasanar from the open <a href="https://github.com/tk120404/thirukkural">tk120404/thirukkural</a> dataset; English verse by G. U. Pope (1886). The "how it applies to you" notes are written by AI (Groq or Gemini); voice and translation by Sarvam AI.</p>
+      <p data-i18n="foot.text">The Thirukkural by Thiruvalluvar. Text, transliteration and the Tamil commentary of Mu. Varadarasanar from the open tk120404/thirukkural dataset; English verse by G. U. Pope (1886). The notes on how a Kural applies to you are written by AI; voice and translation by Sarvam AI.</p>
+      <p><a href="https://github.com/tk120404/thirukkural">github.com/tk120404/thirukkural</a></p>
     </div>
     <div>
-      <span class="badge">AI never edits the Kural</span><span class="badge">Works offline</span><span class="badge">11 languages</span>
+      <span class="badge" data-i18n="badge.1">AI never edits the Kural</span><span class="badge" data-i18n="badge.2">Works offline</span><span class="badge" data-i18n="badge.3">11 languages</span>
       <p class="micro">LEADATHON 2026 · Track 04 · TCH-05 Take Tamil to the World</p>
     </div>
   </footer>
@@ -379,10 +384,10 @@ details p{margin:4px 0 0;font:16px/1.8 var(--ta);color:var(--ink)}
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let K = [], CH = [], BOOKS = [], ai = false, voice = false, uid = 0, sarvamOK = true, todayN = 0, curBook = 1;
+let K = [], CH = [], BOOKS = [], ai = false, voice = false, sarvamOK = true, todayN = 0, curBook = 1, last = null;
 const hasSpeech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-const LANG = () => $('#lang').value;
 const LCODE = { en: 'en-IN', ta: 'ta-IN', hi: 'hi-IN', te: 'te-IN', ml: 'ml-IN', kn: 'kn-IN', bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', pa: 'pa-IN', od: 'od-IN' };
+const LANG = () => $('#lang').value;           // language of the AI's answer (follows the interface language)
 async function api(path, payload) {
   const r = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
   const j = await r.json().catch(() => ({}));
@@ -390,6 +395,16 @@ async function api(path, payload) {
   return j;
 }
 
+// ---------- interface language ----------
+let UI = 'en', EN = {}, TR = {};
+const DICTS = {};
+const t = (k, v = {}) => { let s = (UI !== 'en' && TR[k]) || EN[k] || ''; for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(b); return s };
+const isLocal = () => UI !== 'en' && UI !== 'ta';   // languages whose Kural meaning comes from translation
+async function dict(code) {
+  if (DICTS[code]) return DICTS[code];
+  const r = await fetch('i18n/' + code + '.json'); if (!r.ok) throw new Error('HTTP ' + r.status);
+  return DICTS[code] = await r.json();
+}
 
 const THEMES = [
   ['Anger', [31,16], 'Someone insulted you in front of others and you want to shout back.', 'angry anger rage temper furious insult shout mad'],
@@ -426,37 +441,61 @@ const EXAMPLES = [
 
 const chapterOf = n => CH[Math.floor((n - 1) / 10)];
 const bookOf = c => BOOKS[c.b - 1];
+const chName = c => UI === 'ta' ? c.ta : UI === 'en' ? c.en : (TR['ch.' + c.n] || c.en);
+const bookName = b => UI === 'ta' ? b.ta : t('book.' + b.n) || b.en;
 let saved = [];
 try { saved = JSON.parse(localStorage.getItem('kftw-saved') || '[]') } catch (e) { saved = [] }
 const persist = () => { try { localStorage.setItem('kftw-saved', JSON.stringify(saved)) } catch (e) {} ; $('#savedN').textContent = saved.length ? ' ' + saved.length : '' };
-const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200) };
+const toast = m => { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2400) };
 const pad = n => String(n).padStart(4, '0');
 
 function leaf(k, big) {
-  return `<div class="leafwrap"><div class="leaf${big ? ' new' : ''}"><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p></div><p class="sig">— Thiruvalluvar · <span class="tamil">திருவள்ளுவர்</span>, Thirukkural ${k.n}</p></div>`;
+  const who = UI === 'ta' ? 'திருவள்ளுவர்' : `${esc(t('sig'))} · <span class="tamil">திருவள்ளுவர்</span>`;
+  return `<div class="leafwrap"><div class="leaf${big ? ' new' : ''}"><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p></div><p class="sig">— ${who}, ${esc(t('kural'))} ${k.n}</p></div>`;
 }
 function card(k, opts = {}) {
   const c = chapterOf(k.n), b = bookOf(c), on = saved.includes(k.n);
+  const meaning = UI === 'ta'
+    ? `<div><dt>${esc(t('spec.meaningTa'))}</dt><dd class="tamil" lang="ta">${esc(k.mv)}</dd></div>`
+    : `<div><dt>${esc(t('spec.meaning'))}</dt><dd><span lang="en">${esc(k.x)}</span><div class="tr" data-k="${k.n}" ${isLocal() && voice ? '' : 'hidden'}>…</div></dd></div>`;
   return `<article class="paper kcard">
-  <div class="kbar"><span class="mono">Kural ${pad(k.n)} · Ch ${c.n}/133</span>
+  <div class="kbar"><span class="mono">${esc(t('kural'))} ${pad(k.n)} · ${c.n}/133</span>
     <div class="chips">
-      <button type="button" class="raised" data-say="${k.n}" ${voice || hasSpeech ? '' : 'hidden'}>🔊 Listen</button>
-      <button type="button" class="raised" data-tr="${k.n}" ${voice && LANG() !== 'en' ? '' : 'hidden'}>Translate</button>
-      <button type="button" class="raised${on ? ' on' : ''}" data-save="${k.n}">${on ? '★ Saved' : '☆ Save'}</button>
-      <button type="button" class="raised" data-copy="${k.n}">Copy</button>
-      <button type="button" class="raised" data-open="${k.n}">Link</button>
+      <button type="button" class="raised" data-say="${k.n}" ${voice || hasSpeech ? '' : 'hidden'}>🔊 ${esc(t('chip.listen'))}</button>
+      <button type="button" class="raised${on ? ' on' : ''}" data-save="${k.n}">${on ? '★ ' + esc(t('chip.saved')) : '☆ ' + esc(t('chip.save'))}</button>
+      <button type="button" class="raised" data-copy="${k.n}">${esc(t('chip.copy'))}</button>
+      <button type="button" class="raised" data-open="${k.n}">${esc(t('chip.link'))}</button>
     </div></div>
   ${leaf(k, opts.big)}
   <dl class="spec">
-    <div><dt>Say it</dt><dd class="say" lang="ta-Latn">${esc(k.t1)}<br>${esc(k.t2)}</dd></div>
-    <div><dt>In English verse</dt><dd class="pope">${esc(k.c)}</dd></div>
-    <div><dt>Meaning</dt><dd>${esc(k.x)}<div class="tr" hidden></div></dd></div>
-    <div><dt>From</dt><dd>${esc(c.en)} <span class="tamil">· ${esc(c.ta)}</span><br><span class="sm">Book of ${esc(b.en)} (<span class="tamil">${esc(b.ta)}</span>) · chapter ${c.n} of 133</span></dd></div>
+    <div><dt>${esc(t('spec.say'))}</dt><dd class="say" lang="ta-Latn">${esc(k.t1)}<br>${esc(k.t2)}</dd></div>
+    ${meaning}
+    <div><dt>${esc(t('spec.verse'))}</dt><dd class="pope" lang="en">${esc(k.c)}</dd></div>
+    <div><dt>${esc(t('spec.from'))}</dt><dd>${esc(chName(c))}${UI === 'ta' ? '' : ` <span class="tamil">· ${esc(c.ta)}</span>`}<br><span class="sm">${esc(t('spec.book', { b: bookName(b), n: c.n }))}</span></dd></div>
   </dl>
-  <details><summary>Tamil commentary · Mu. Varadarasanar</summary><p lang="ta">${esc(k.mv)}</p></details>
+  ${UI === 'ta' ? '' : `<details><summary>${esc(t('commentary'))}</summary><p lang="ta">${esc(k.mv)}</p></details>`}
   </article>`;
 }
-const krow = k => { const c = chapterOf(k.n); return `<button type="button" class="nrow" data-open="${k.n}"><span class="n">${pad(k.n)}</span><span class="t">${esc(c.en)}<small>${esc(k.l1)} ${esc(k.l2)}</small></span><span class="ach">›</span></button>` };
+const krow = k => { const c = chapterOf(k.n); return `<button type="button" class="nrow" data-open="${k.n}"><span class="n">${pad(k.n)}</span><span class="t">${esc(chName(c))}<small>${esc(k.l1)} ${esc(k.l2)}</small></span><span class="ach">›</span></button>` };
+
+// Fill the translated meaning boxes (Hindi, Telugu, ...) from Sarvam, a few at a time, cached per language.
+const MCACHE = {};
+async function fillMeanings(root) {
+  if (!isLocal() || !voice) return;
+  const boxes = [...root.querySelectorAll('.tr[data-k]')].filter(b => !b.dataset.done);
+  if (!boxes.length) return;
+  const lang = UI, cache = MCACHE[lang] = MCACHE[lang] || {};
+  const need = [...new Set(boxes.map(b => +b.dataset.k))].filter(n => !cache[n]);
+  try {
+    for (let i = 0; i < need.length; i += 12) {
+      const part = need.slice(i, i + 12);
+      const r = await api('translate-batch', { texts: part.map(n => K[n - 1].x), target: LCODE[lang] });
+      part.forEach((n, j) => { if (r.texts?.[j]) cache[n] = r.texts[j] });
+    }
+  } catch (e) { /* keep the English meaning */ }
+  if (UI !== lang) return;
+  boxes.forEach(b => { const v = cache[+b.dataset.k]; b.dataset.done = '1'; if (v) b.textContent = v; else b.hidden = true });
+}
 
 // ---------- offline matching ----------
 const STOP = new Set('a an the i me my we our you your he she it they them to of in on for and or but is am are was were be been should would could can do does did have has had what how with at by this that so not no if about from as into too very just want need'.split(' '));
@@ -476,37 +515,38 @@ function localMatch(q) {
 
 // ---------- Ask Valluvar ----------
 const RISK = /suicid|kill myself|end my life|end it all|self.?harm|hurt myself|want to die|abuse[sd]?|beat(s|ing)? me|violence|threaten/i;
-
 function safetyNote() {
-  return `<div class="safety"><b>You don't have to face this alone.</b> If you are in danger or thinking of harming yourself, please talk to someone you trust now, or call a helpline. In India: Tele-MANAS <b>14416</b> (free, 24 hours) or emergency <b>112</b>.</div>`;
+  return `<div class="safety"><b>${esc(t('safety.title'))}</b> ${esc(t('safety.text'))}</div>`;
 }
-function renderAnswer(q, main, related, g) {
+function renderAnswer(q, main, related, g, scroll = true) {
+  last = { q, main, related, g };
   const c = chapterOf(main.n);
-  let h = `<div class="slabel"><span class="lbl">Valluvar's answer</span><span class="r">Kural ${pad(main.n)}</span></div>
-    <div class="ahead"><h2>${esc(c.en)}</h2><p class="for">For: “${esc(q.length > 160 ? q.slice(0, 157) + '…' : q)}”</p></div>`;
+  let h = `<div class="slabel"><span class="lbl">${esc(t('answer.title'))}</span><span class="r">${esc(t('kural'))} ${pad(main.n)}</span></div>
+    <div class="ahead"><h2>${esc(chName(c))}</h2><p class="for">${esc(t('answer.for'))}: “${esc(q.length > 160 ? q.slice(0, 157) + '…' : q)}”</p></div>`;
   if (RISK.test(q) || g?.safety) h += safetyNote();
   h += `<div class="in">${card(main, { big: true })}`;
   if (g) {
     const m = String(g.value || '').match(/^(.*?)\s*\(([^)]*)\)\s*$/);
     const lead = m ? `${esc(m[1])} <span class="tamil">(${esc(m[2])})</span>` : esc(g.value);
     h += `<div class="paper guide"><p class="statement"><b>${lead}.</b> ${esc(g.application)}</p>
-      <div class="info"><span class="tab">What Valluvar would advise</span><p>${esc(g.advice)}</p></div>
+      <div class="info"><span class="tab">${esc(t('answer.advise'))}</span><p>${esc(g.advice)}</p></div>
       ${g.reflect ? `<p class="reflect">${esc(g.reflect)}</p>` : ''}
-      <p class="by"><b>AI note</b>Interpretation by ${esc(g.provider || 'AI')}, based on the Kural above. The Kural itself is shown exactly as written.</p></div>`;
+      <p class="by"><b>${esc(t('answer.ainote'))}</b>${esc(t('answer.interp', { p: g.provider || 'AI' }))}</p></div>`;
   } else {
-    h += `<div class="paper guide"><p class="statement"><b>${esc(c.en)} <span class="tamil">(${esc(c.ta)})</span>.</b> Read the meaning against your situation: what would someone who lives by this value do next?</p>${ai ? '' : '<p class="by">A personal interpretation needs an internet connection.</p>'}</div>`;
+    h += `<div class="paper guide"><p class="statement"><b>${esc(chName(c))}${UI === 'ta' ? '' : ` <span class="tamil">(${esc(c.ta)})</span>`}.</b> ${esc(t('answer.generic'))}</p>${ai ? '' : `<p class="by">${esc(t('answer.needNet'))}</p>`}</div>`;
   }
   h += `</div>`;
-  if (related.length) h += `<div class="slabel"><span class="lbl">Two more leaves for a wider view</span></div><div class="in">${related.map(k => card(k)).join('')}</div>`;
+  if (related.length) h += `<div class="slabel"><span class="lbl">${esc(t('answer.more'))}</span></div><div class="in">${related.map(k => card(k)).join('')}</div>`;
   $('#answer').innerHTML = h;
-  $('#answer').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  fillMeanings($('#answer'));
+  if (scroll) $('#answer').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
-async function ask(q) {
+async function ask(q, matchText) {
   q = q.trim(); if (!q || !K.length) return;
   const btn = $('#askBtn'), st = $('#status'); btn.disabled = true;
   try {
     if (ai) {
-      st.textContent = 'Valluvar is turning the leaves…';
+      st.textContent = t('status.thinking');
       const g = await api('ask', { situation: q, lang: LANG() });
       const rel = (g.related || []).map(n => K[n - 1]).filter(Boolean);
       renderAnswer(q, K[g.primary - 1], rel, g);
@@ -514,44 +554,46 @@ async function ask(q) {
       return;
     }
   } catch (e) {
-    st.textContent = e.status === 429 ? e.message + ' Showing the closest Kurals found offline.' : 'The AI could not answer just now, so here are the closest Kurals found offline.';
-  }
-  const m = localMatch(q);
-  if (!m.length) { $('#answer').innerHTML = `<div class="empty">No leaf matched those words. Try describing the feeling (angry, afraid, jealous) or pick a theme above.</div>`; btn.disabled = false; return }
+    st.textContent = e.status === 429 ? t('status.busy') : t('status.offline');
+  } finally { btn.disabled = false }
+  const m = localMatch(matchText || q);
+  if (!m.length) { $('#answer').innerHTML = `<div class="empty">${esc(t('empty.nomatch'))}</div>`; return }
   renderAnswer(q, m[0], m.slice(1), null);
   if (!ai) st.textContent = '';
-  btn.disabled = false;
 }
-
-$('#askForm').addEventListener('submit', e => { e.preventDefault(); ask($('#sit').value).finally(() => $('#askBtn').disabled = false) });
-$('#examples').innerHTML = EXAMPLES.map((x, i) => `<button type="button" class="nrow" data-ex="${i}"><span class="t">${esc(x)}</span><span class="ach">›</span></button>`).join('');
-$('#themes').innerHTML = THEMES.map((t, i) => `<button type="button" class="raised" data-th="${i}">${esc(t[0])}</button>`).join('');
-const setMode = () => { $('#mode').textContent = ai ? 'AI online' : 'Offline mode' };
+$('#askForm').addEventListener('submit', e => { e.preventDefault(); ask($('#sit').value) });
+function renderPickers() {
+  $('#examples').innerHTML = EXAMPLES.map((x, i) => `<button type="button" class="nrow" data-ex="${i}"><span class="t">${esc(t('ex.' + i) || x)}</span><span class="ach">›</span></button>`).join('');
+  $('#themes').innerHTML = THEMES.map((th, i) => `<button type="button" class="raised" data-th="${i}">${esc(t('th.' + i + '.l') || th[0])}</button>`).join('');
+}
+const setMode = () => { $('#mode').textContent = ai ? t('mode.online') : t('mode.offline') };
 
 // ---------- browse ----------
 function renderBooks() {
-  $('#books').innerHTML = BOOKS.map(b => `<button type="button" class="tile" data-book="${b.n}" aria-pressed="${b.n === curBook}"><span class="mono">Book ${b.n} · ${CH.filter(c => c.b === b.n).length} chapters</span><span class="box">${esc(b.en)}</span><span class="tamil">${esc(b.ta)}</span></button>`).join('');
+  $('#books').innerHTML = BOOKS.map(b => `<button type="button" class="tile" data-book="${b.n}" aria-pressed="${b.n === curBook}"><span class="mono">${esc(t('browse.book', { n: b.n }))} · ${esc(t('browse.nChapters', { n: CH.filter(c => c.b === b.n).length }))}</span><span class="box">${esc(bookName(b))}</span><span class="tamil">${esc(b.ta)}</span></button>`).join('');
   const list = CH.filter(c => c.b === curBook), b = BOOKS[curBook - 1];
-  $('#chTitle').textContent = 'Chapters of ' + b.en; $('#chCount').textContent = list.length + ' chapters';
-  $('#chlist').innerHTML = list.map(c => `<button type="button" class="nrow" data-ch="${c.n}"><span class="n">${String(c.n).padStart(3, '0')}</span><span class="t">${esc(c.en)}<small>${esc(c.ta)}</small></span><span class="ach">›</span></button>`).join('');
+  $('#chTitle').textContent = t('browse.chaptersOf', { b: bookName(b) }); $('#chCount').textContent = t('browse.nChapters', { n: list.length });
+  $('#chlist').innerHTML = list.map(c => `<button type="button" class="nrow" data-ch="${c.n}"><span class="n">${String(c.n).padStart(3, '0')}</span><span class="t">${esc(chName(c))}<small>${esc(UI === 'ta' ? c.tr : c.ta)}</small></span><span class="ach">›</span></button>`).join('');
 }
-function showChapter(n) {
-  const c = CH[n - 1], el = $('#chapter');
+let curChapter = 0;
+function showChapter(n, scroll = true) {
+  const c = CH[n - 1], el = $('#chapter'); curChapter = n;
   el.hidden = false;
-  el.innerHTML = `<div class="slabel"><span class="lbl">Chapter ${c.n} of 133</span><span class="r">Kurals ${c.s}–${c.e}</span></div><div class="ahead"><h2>${esc(c.en)}</h2><p class="for"><span class="tamil">${esc(c.ta)}</span> · ${esc(c.tr)}</p></div><div class="in">` + K.slice(c.s - 1, c.e).map(k => card(k)).join('') + `</div>`;
-  el.scrollIntoView({ block: 'start' });
+  el.innerHTML = `<div class="slabel"><span class="lbl">${esc(t('chapter.label', { n: c.n }))}</span><span class="r">${esc(t('chapter.kurals', { a: c.s, b: c.e }))}</span></div><div class="ahead"><h2>${esc(chName(c))}</h2><p class="for"><span class="tamil">${esc(c.ta)}</span> · ${esc(c.tr)}</p></div><div class="in">` + K.slice(c.s - 1, c.e).map(k => card(k)).join('') + `</div>`;
+  fillMeanings(el);
+  if (scroll) el.scrollIntoView({ block: 'start' });
 }
 
 // ---------- quiz ----------
 let qs = { right: 0, total: 0 };
 function newQuestion() {
-  const t = THEMES[Math.floor(Math.random() * THEMES.length)];
+  const ti = Math.floor(Math.random() * THEMES.length), th = THEMES[ti];
   const pickFrom = chs => { const c = CH[chs[Math.floor(Math.random() * chs.length)] - 1]; return K[c.s - 1 + Math.floor(Math.random() * 10)] };
-  const correct = pickFrom(t[1]);
-  const others = THEMES.filter(o => o !== t && !o[1].some(c => t[1].includes(c))).sort(() => Math.random() - .5).slice(0, 2).map(o => pickFrom(o[1]));
+  const correct = pickFrom(th[1]);
+  const others = THEMES.filter(o => o !== th && !o[1].some(c => th[1].includes(c))).sort(() => Math.random() - .5).slice(0, 2).map(o => pickFrom(o[1]));
   const opts = [correct, ...others].sort(() => Math.random() - .5);
   $('#quiz').dataset.done = '';
-  $('#quiz').innerHTML = `<p class="lbl" style="color:var(--muted);margin:0 0 6px">The situation</p><p class="q">${esc(t[2])}</p>` + opts.map(k => `<button type="button" class="opt" data-pick="${k.n}" data-right="${correct.n}"><span class="dot"></span><span><span class="tamil" lang="ta">${esc(k.l1)} ${esc(k.l2)}</span><span class="m">${esc(k.x)}</span></span></button>`).join('') + `<div id="qres"></div>`;
+  $('#quiz').innerHTML = `<p class="lbl" style="color:var(--muted);margin:0 0 6px">${esc(t('quiz.situation'))}</p><p class="q">${esc(t('th.' + ti + '.s') || th[2])}</p>` + opts.map(k => `<button type="button" class="opt" data-pick="${k.n}" data-right="${correct.n}"><span class="dot"></span><span><span class="tamil" lang="ta">${esc(k.l1)} ${esc(k.l2)}</span><span class="m">${esc(UI === 'ta' ? k.mv : k.x)}</span></span></button>`).join('') + `<div id="qres"></div>`;
 }
 function pick(btn) {
   if ($('#quiz').dataset.done === '1') return;
@@ -561,56 +603,84 @@ function pick(btn) {
   $('#score').textContent = qs.right + ' / ' + qs.total;
   document.querySelectorAll('.opt').forEach(b => { if (+b.dataset.pick === r) b.classList.add('ok'); else if (b === btn) b.classList.add('no') });
   const c = chapterOf(r);
-  $('#qres').innerHTML = `<p class="qres"><b>${r === p ? 'Right!' : 'Not quite.'}</b> Kural ${r} comes from the chapter <b>${esc(c.en)}</b> (<span class="tamil">${esc(c.ta)}</span>).</p><div class="row"><button class="go" type="button" id="nextQ">Next situation <span class="disc">›</span></button><button type="button" class="raised" data-open="${r}">Read Kural ${r}</button></div>`;
+  $('#qres').innerHTML = `<p class="qres"><b>${esc(r === p ? t('quiz.right') : t('quiz.wrong'))}</b> ${esc(t('quiz.from', { n: r }))} <b>${esc(chName(c))}</b>${UI === 'ta' ? '' : ` (<span class="tamil">${esc(c.ta)}</span>)`}.</p><div class="row"><button class="go" type="button" id="nextQ">${esc(t('quiz.next'))} <span class="disc">›</span></button><button type="button" class="raised" data-open="${r}">${esc(t('quiz.read', { n: r }))}</button></div>`;
 }
 
-// ---------- saved / promo ----------
+// ---------- saved / promo / today ----------
 function renderSaved() {
-  $('#saved').innerHTML = saved.length ? saved.map(n => krow(K[n - 1])).join('') : `<div class="empty">No leaves yet. Use “☆ Save” on any Kural to keep it here.</div>`;
+  $('#saved').innerHTML = saved.length ? saved.map(n => krow(K[n - 1])).join('') : `<div class="empty">${esc(t('saved.empty'))}</div>`;
 }
 function renderPromo() {
   const k = K[todayN - 1], c = chapterOf(k.n);
-  $('#promo').innerHTML = `<p class="box">Today's leaf</p><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p><p class="m">${esc(k.x)}</p><div class="row"><span class="mono" style="font-size:12px">${esc(c.en)}</span><button type="button" class="arrow" data-open="${k.n}" aria-label="Open today's Kural">›</button></div>`;
+  $('#promo').innerHTML = `<p class="box">${esc(t('promo.title'))}</p><p class="ta" lang="ta">${esc(k.l1)}<br>${esc(k.l2)}</p><p class="m">${esc(UI === 'ta' ? k.mv : k.x)}</p><div class="row"><span class="mono" style="font-size:12px">${esc(chName(c))}</span><button type="button" class="arrow" data-open="${k.n}" aria-label="${esc(t('nav.today'))}">›</button></div>`;
+}
+function renderToday() {
+  last = null;
+  $('#answer').innerHTML = `<div class="slabel"><span class="lbl">${esc(t('promo.title'))}</span><span class="r">${esc(t('today.sub'))}</span></div><div class="ahead"><h2>${esc(chName(chapterOf(todayN)))}</h2><p class="for">${esc(t('today.hint'))}</p></div><div class="in">` + card(K[todayN - 1]) + `</div>`;
+  fillMeanings($('#answer'));
 }
 
 // ---------- routing ----------
 const VIEWS = ['ask', 'browse', 'quiz', 'saved', 'kural'];
-const HERO = {
-  ask: ['Ask Valluvar', 'வள்ளுவரிடம் கேளுங்கள்', "Bring a real situation or a hard decision. Thiruvalluvar's 2,000-year-old couplets, read in Tamil and understood in your language, answer it.", 'Describe your situation', "<span class='tamil'>வணக்கம்!</span> I'm Kili. Tell me what's on your mind and I'll find the Kural for it."],
-  browse: ['The Book', 'திருக்குறள்', 'Three books, 133 chapters, ten couplets each. Pick a book, then a chapter, and read every leaf.', 'Pick a book below', 'Virtue, wealth and love: which book shall we open first?'],
-  quiz: ['Quiz Time', 'எந்தக் குறள்?', 'Read the situation and choose the couplet Valluvar would offer. Learn the Kural one choice at a time.', 'Start answering', "Let's see how well you know Valluvar!"],
-  saved: ['My Leaves', 'என் ஓலைகள்', 'The Kurals you kept. They stay in this browser, ready to read and share.', 'Open a saved leaf', 'Your own little palm-leaf bundle.'],
-  kural: ['One Leaf', 'ஒரு குறள்', 'A single Kural, with its transliteration, translation, meaning and commentary.', 'Read it below', 'Share this leaf with a friend!'],
-};
+const HERO_TA = { ask: 'வள்ளுவரிடம் கேளுங்கள்', browse: 'திருக்குறள்', quiz: 'எந்தக் குறள்?', saved: 'என் ஓலைகள்', kural: 'ஒரு குறள்' };
 function route() {
   const h = location.hash.slice(1); let v = VIEWS.includes(h) ? h : 'ask', n = 0;
   const m = h.match(/^kural-(\d{1,4})$/); if (m && +m[1] >= 1 && +m[1] <= 1330) { v = 'kural'; n = +m[1] }
   VIEWS.forEach(x => $('#v-' + x).hidden = x !== v);
   document.body.dataset.v = v;
-  const [t, ta, tag, go, bub] = HERO[v];
-  $('#heroTitle').firstChild.textContent = t; $('#heroTa').textContent = ta; $('#heroTag').textContent = tag; $('#heroGoTxt').textContent = go; $('#bubble').innerHTML = bub;
+  if (EN['nav.ask']) {
+    $('#heroTitle').firstChild.textContent = t('hero.' + v + '.title');
+    $('#heroTa').textContent = HERO_TA[v]; $('#heroTa').hidden = UI === 'ta';
+    $('#heroTag').textContent = t('hero.' + v + '.tag'); $('#heroGoTxt').textContent = t('hero.' + v + '.go'); $('#bubble').textContent = t('hero.' + v + '.bubble');
+  }
   document.querySelectorAll('.navlinks a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') });
   $('#navbar').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
   if (!K.length) return;
-  if (v === 'kural') { const k = K[n - 1]; $('#one').innerHTML = `<div class="ahead"><h2>${esc(chapterOf(k.n).en)}</h2></div><div class="in">${card(k, { big: true })}</div>` }
+  if (v === 'kural') { const k = K[n - 1]; $('#one').innerHTML = `<div class="ahead"><h2>${esc(chName(chapterOf(k.n)))}</h2></div><div class="in">${card(k, { big: true })}</div>`; fillMeanings($('#one')) }
   if (v === 'browse' && !$('#books').innerHTML) renderBooks();
   if (v === 'quiz' && !$('#quiz').innerHTML) newQuestion();
   if (v === 'saved') renderSaved();
 }
 addEventListener('hashchange', route);
 
+// Switch the whole interface to a language; the AI's answers follow it.
+function applyStatic() {
+  document.documentElement.lang = UI;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (v) el.textContent = v });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = t(el.dataset.i18nPh); if (v) el.placeholder = v });
+  $('#uilang').value = UI;
+}
+async function setUI(code, quiet) {
+  if (!LCODE[code]) code = 'en';
+  if (code !== 'en') { try { TR = await dict(code) } catch (e) { toast('Could not load this language right now.'); code = 'en'; TR = {} } } else TR = {};
+  UI = code;
+  try { localStorage.setItem('kftw-ui', code) } catch (e) {}
+  $('#lang').value = code;
+  applyStatic(); renderPickers(); setMode(); route();
+  if (K.length) {
+    renderPromo();
+    if (last) renderAnswer(last.q, last.main, last.related, last.g, false); else renderToday();
+    if ($('#books').innerHTML) renderBooks();
+    if (curChapter && !$('#chapter').hidden) showChapter(curChapter, false);
+    if ($('#quiz').innerHTML) newQuestion();
+    if (!$('#v-saved').hidden) renderSaved();
+  }
+  if (!quiet) toast(t('toast.lang') + ': ' + $('#uilang').selectedOptions[0].textContent);
+}
+$('#uilang').addEventListener('change', e => setUI(e.target.value));
+
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e });
 async function install() {
   if (installEvt) { installEvt.prompt(); installEvt = null; return }
-  toast('To install: open your browser menu and choose "Add to Home screen" or "Install app".');
+  toast(t('toast.install'));
 }
 
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.ex) { $('#sit').value = EXAMPLES[+b.dataset.ex]; ask($('#sit').value).finally(() => $('#askBtn').disabled = false) }
-  else if (b.dataset.th) { const t = THEMES[+b.dataset.th]; $('#sit').value = t[2]; ask(t[2]).finally(() => $('#askBtn').disabled = false) }
-  else if (b.dataset.book) { curBook = +b.dataset.book; renderBooks(); $('#chapter').hidden = true }
+  if (b.dataset.ex) { const i = +b.dataset.ex; $('#sit').value = t('ex.' + i) || EXAMPLES[i]; ask($('#sit').value, EXAMPLES[i]) }
+  else if (b.dataset.th) { const i = +b.dataset.th, th = THEMES[i]; $('#sit').value = t('th.' + i + '.s') || th[2]; ask($('#sit').value, th[2] + ' ' + th[3]) }
+  else if (b.dataset.book) { curBook = +b.dataset.book; renderBooks(); $('#chapter').hidden = true; curChapter = 0 }
   else if (b.dataset.ch) showChapter(+b.dataset.ch);
   else if (b.dataset.pick) pick(b);
   else if (b.id === 'nextQ') newQuestion();
@@ -620,7 +690,7 @@ document.addEventListener('click', async e => {
   else if (b.id === 'todayBtn' && todayN) location.hash = 'kural-' + todayN;
   else if (b.id === 'railAsk' || b.id === 'heroGo') {
     if (document.body.dataset.v === 'ask' || b.id === 'railAsk') { if (location.hash !== '#ask') location.hash = 'ask'; setTimeout(() => { $('#sit').scrollIntoView({ block: 'center' }); $('#sit').focus() }, 60) }
-    else { const t = { browse: '#books', quiz: '#quiz', saved: '#saved', kural: '#one' }[document.body.dataset.v]; $(t)?.scrollIntoView({ block: 'start' }) }
+    else { const tg = { browse: '#books', quiz: '#quiz', saved: '#saved', kural: '#one' }[document.body.dataset.v]; $(tg)?.scrollIntoView({ block: 'start' }) }
   }
   else if (b.id === 'railMic') { if (location.hash !== '#ask') location.hash = 'ask'; $('#mic').click() }
   else if (b.id === 'railQuiz') location.hash = 'quiz';
@@ -628,73 +698,78 @@ document.addEventListener('click', async e => {
   else if (b.dataset.save) {
     const n = +b.dataset.save, i = saved.indexOf(n);
     if (i < 0) saved.unshift(n); else saved.splice(i, 1);
-    persist(); document.querySelectorAll(`[data-save="${n}"]`).forEach(x => { x.textContent = i < 0 ? '★ Saved' : '☆ Save'; x.classList.toggle('on', i < 0) });
+    persist(); document.querySelectorAll(`[data-save="${n}"]`).forEach(x => { x.textContent = i < 0 ? '★ ' + t('chip.saved') : '☆ ' + t('chip.save'); x.classList.toggle('on', i < 0) });
     if (!$('#v-saved').hidden) renderSaved();
   } else if (b.dataset.copy) {
     const k = K[+b.dataset.copy - 1], c = chapterOf(k.n);
-    const txt = `Thirukkural ${k.n} · ${c.en}\n${k.l1}\n${k.l2}\n\n${k.t1}\n${k.t2}\n\n${k.x}\n\n— Thiruvalluvar (திருவள்ளுவர்), Thirukkural ${k.n}\n\nFound with Kural for the World · ${location.origin}/#kural-${k.n}`;
-    try { await navigator.clipboard.writeText(txt); toast('Copied, ready to share') } catch (err) { toast('Copy was blocked here') }
+    const box = b.closest('.kcard')?.querySelector('.tr[data-done]');
+    const meaning = UI === 'ta' ? k.mv : (box && !box.hidden && box.textContent) || k.x;
+    const txt = `${t('kural')} ${k.n} · ${chName(c)}\n${k.l1}\n${k.l2}\n\n${k.t1}\n${k.t2}\n\n${meaning}\n\n— Thiruvalluvar (திருவள்ளுவர்), Thirukkural ${k.n}\n\nKural for the World · ${location.origin}/#kural-${k.n}`;
+    try { await navigator.clipboard.writeText(txt); toast(t('toast.copied')) } catch (err) { toast(t('toast.copyBlocked')) }
   } else if (b.dataset.say && (voice || hasSpeech)) {
-    const k = K[+b.dataset.say - 1], old = b.textContent; b.textContent = '… Loading'; b.disabled = true;
+    const k = K[+b.dataset.say - 1], old = b.textContent; b.textContent = '… ' + t('chip.loading'); b.disabled = true;
     try {
       let done = false;
       if (voice && sarvamOK) {
         try {
           const a1 = await api('tts', { text: k.l1 + ' ' + k.l2, lang: 'ta-IN' });
-          b.textContent = '🔊 Playing'; await play(a1.audio);
-          const lc = LANG() === 'en' ? 'en-IN' : LCODE[LANG()];
-          const meaning = LANG() === 'en' ? k.x : (await api('translate', { text: k.x, target: lc })).text;
+          b.textContent = '🔊 ' + t('chip.playing'); await play(a1.audio);
+          let meaning = k.x, lc = 'en-IN';
+          if (UI === 'ta') { meaning = k.mv; lc = 'ta-IN' }
+          else if (isLocal()) { lc = LCODE[UI]; const box = b.closest('.kcard')?.querySelector('.tr[data-done]'); meaning = (box && !box.hidden && box.textContent) || (await api('translate', { text: k.x, target: lc })).text }
           await play((await api('tts', { text: meaning, lang: lc })).audio);
           done = true;
         } catch (err) { sarvamOK = false }
       }
       if (!done) {
-        if (!hasSpeech) throw new Error('Voice is not available on this device');
-        b.textContent = '🔊 Playing'; await browserSpeak(k);
+        if (!hasSpeech) throw new Error(t('toast.noVoice'));
+        b.textContent = '🔊 ' + t('chip.playing'); await browserSpeak(k);
       }
-    } catch (err) { toast(err.message || 'Voice not available') } finally { b.textContent = old; b.disabled = false }
-  } else if (b.dataset.tr) {
-    const k = K[+b.dataset.tr - 1], box = b.closest('.kcard').querySelector('.tr');
-    b.disabled = true;
-    try { box.textContent = (await api('translate', { text: k.x, target: LCODE[LANG()] })).text; box.hidden = false } catch (err) { toast(err.message) } finally { b.disabled = false }
+    } catch (err) { toast(err.message || t('toast.noVoice')) } finally { b.textContent = old; b.disabled = false }
   }
 });
 
 // ---------- load ----------
 async function load() {
+  EN = await (await fetch('i18n/en.json')).json();
+  let want = 'en';
+  try { want = localStorage.getItem('kftw-ui') || '' } catch (e) {}
+  if (!want) { const nav = (navigator.language || 'en').slice(0, 2).toLowerCase(); want = LCODE[nav] ? nav : 'en'; if (want === 'or') want = 'od' }
   const res = await fetch('kurals.json'); if (!res.ok) throw new Error('HTTP ' + res.status);
   const reader = res.body.getReader(), parts = []; let got = 0;
-  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; $('#loadTxt').textContent = 'Opening the palm-leaf bundle… ' + (got / 1048576).toFixed(1) + ' MB'; $('#loadBar').style.width = Math.min(98, got / 11300) + '%' }
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; $('#loadTxt').textContent = t('load.text') + ' ' + (got / 1048576).toFixed(1) + ' MB'; $('#loadBar').style.width = Math.min(98, got / 11300) + '%' }
   const d = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
   K = d.kurals; CH = d.chapters; BOOKS = d.books;
   $('#loadBox').hidden = true;
   const now = new Date(), day = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(2026, 0, 1)) / 864e5);
   todayN = ((day % 1330) + 1330) % 1330 + 1;
-  $('#answer').innerHTML = `<div class="slabel"><span class="lbl">Today's leaf</span><span class="r">Kural of the day</span></div><div class="ahead"><h2>${esc(chapterOf(todayN).en)}</h2><p class="for">Ask about your own situation above for a Kural chosen for you.</p></div><div class="in">` + card(K[todayN - 1]) + `</div>`;
-  renderPromo(); persist(); setMode(); route();
+  persist();
+  await setUI(want, true);
 }
-load().catch(err => { $('#loadTxt').textContent = 'Could not open the Kural data (' + err.message + '). Please reload the page.' });
+load().catch(err => { $('#loadTxt').textContent = (t('load.fail') || 'Could not open the Kural data. Please reload the page.') + ' (' + err.message + ')' });
 route();
-// ---------- voice helpers ----------
+
+// ---------- voice ----------
 // Backup voice: the browser's own speech engine, used when Sarvam is unavailable.
 function voicesReady() {
-  return new Promise(ok => { const v = speechSynthesis.getVoices(); if (v.length) return ok(v); const t = setTimeout(() => ok(speechSynthesis.getVoices()), 1200); speechSynthesis.onvoiceschanged = () => { clearTimeout(t); ok(speechSynthesis.getVoices()) } });
+  return new Promise(ok => { const v = speechSynthesis.getVoices(); if (v.length) return ok(v); const tm = setTimeout(() => ok(speechSynthesis.getVoices()), 1200); speechSynthesis.onvoiceschanged = () => { clearTimeout(tm); ok(speechSynthesis.getVoices()) } });
 }
 function say(text, lang, v) {
   return new Promise(ok => { const u = new SpeechSynthesisUtterance(text); u.lang = lang; if (v) u.voice = v; u.rate = .9; u.onend = ok; u.onerror = ok; speechSynthesis.speak(u) });
 }
 async function browserSpeak(k) {
   speechSynthesis.cancel();
-  const vs = await voicesReady(), pick = re => vs.find(v => re.test(v.lang));
-  const ta = pick(/^ta/i), en = pick(/^en[-_]IN/i) || pick(/^en/i);
+  const vs = await voicesReady(), pickV = re => vs.find(v => re.test(v.lang));
+  const ta = pickV(/^ta/i), en = pickV(/^en[-_]IN/i) || pickV(/^en/i);
   if (ta) await say(k.l1 + ' ' + k.l2, 'ta-IN', ta);
   else await say(k.t1 + '. ' + k.t2, 'en-IN', en);
-  await say(k.x, 'en-IN', en);
-  if (!ta) toast('Backup voice: this device has no Tamil voice, so it reads the transliteration');
+  if (UI === 'ta' && ta) await say(k.mv, 'ta-IN', ta);
+  else { const own = isLocal() && pickV(new RegExp('^' + UI, 'i')); const box = document.querySelector(`.tr[data-k="${k.n}"][data-done]`); if (own && box && !box.hidden) await say(box.textContent, LCODE[UI], own); else await say(k.x, 'en-IN', en) }
+  if (!ta) toast(t('toast.backup'));
 }
 let player = null;
 function play(b64) {
-  return new Promise((ok, bad) => { if (player) player.pause(); player = new Audio('data:audio/wav;base64,' + b64); player.onended = ok; player.onerror = () => bad(new Error('Could not play audio')); player.play().catch(bad) });
+  return new Promise((ok, bad) => { if (player) player.pause(); player = new Audio('data:audio/wav;base64,' + b64); player.onended = ok; player.onerror = () => bad(new Error(t('toast.noVoice'))); player.play().catch(bad) });
 }
 function wav(samples, rate) {
   const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
@@ -706,34 +781,32 @@ function wav(samples, rate) {
 }
 const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s) };
 let rec = null, recTimer = 0;
+const micLabel = on => { $('#mic').innerHTML = on ? '■ ' + esc(t('form.stop')) : '🎤 <span data-i18n="form.speak">' + esc(t('form.speak')) + '</span>' };
 async function toggleMic() {
   const btn = $('#mic'), st = $('#status');
   if (rec) { rec.stop(); return }
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch (e) { toast('Microphone permission was not given'); return }
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch (e) { toast(t('toast.mic')); return }
   const chunks = []; rec = new MediaRecorder(stream);
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
   rec.onstop = async () => {
-    clearTimeout(recTimer); stream.getTracks().forEach(t => t.stop()); rec = null;
-    btn.classList.remove('rec'); btn.textContent = '🎤 Speak'; st.textContent = 'Listening to your words…';
+    clearTimeout(recTimer); stream.getTracks().forEach(tr => tr.stop()); rec = null;
+    btn.classList.remove('rec'); micLabel(false); st.textContent = t('status.listening');
     try {
       const raw = await new Blob(chunks).arrayBuffer();
       const decoded = await new AudioContext().decodeAudioData(raw);
       const off = new OfflineAudioContext(1, Math.ceil(decoded.duration * 16000), 16000);
       const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
       const pcm = (await off.startRendering()).getChannelData(0);
-      const r = await api('stt', { audio: b64(wav(pcm, 16000)) }).catch(() => { throw new Error('Voice input is not available right now. Please type your situation.') });
-      if (!r.text) throw new Error('Could not hear any words, please try again');
-      $('#sit').value = r.text; st.textContent = ''; ask(r.text).finally(() => $('#askBtn').disabled = false);
+      const r = await api('stt', { audio: b64(wav(pcm, 16000)) }).catch(() => { throw new Error(t('status.voiceErr')) });
+      if (!r.text) throw new Error(t('status.noWords'));
+      $('#sit').value = r.text; st.textContent = ''; ask(r.text);
     } catch (e) { st.textContent = e.message }
   };
-  rec.start(); btn.classList.add('rec'); btn.textContent = '■ Stop'; st.textContent = 'Recording… speak your situation, then tap Stop (30 seconds max).';
+  rec.start(); btn.classList.add('rec'); micLabel(true); st.textContent = t('status.recording');
   recTimer = setTimeout(() => rec && rec.stop(), 30000);
 }
-
 $('#mic').addEventListener('click', toggleMic);
-$('#lang').addEventListener('change', () => { try { localStorage.setItem('kftw-lang', LANG()) } catch (e) {} ; document.querySelectorAll('[data-tr]').forEach(x => x.hidden = !(voice && LANG() !== 'en')) });
-try { const l = localStorage.getItem('kftw-lang'); if (l && LCODE[l]) $('#lang').value = l } catch (e) {}
 
 (async () => {
   try {
@@ -742,7 +815,8 @@ try { const l = localStorage.getItem('kftw-lang'); if (l && LCODE[l]) $('#lang')
   } catch (e) { ai = voice = false }
   setMode();
   if (voice || hasSpeech) document.querySelectorAll('[data-say]').forEach(x => x.hidden = false);
-  if (voice) { if (navigator.mediaDevices && window.MediaRecorder) { $('#mic').hidden = false; $('#railMic').hidden = false } $('#lang').dispatchEvent(new Event('change')) }
+  if (voice) { if (navigator.mediaDevices && window.MediaRecorder) { $('#mic').hidden = false; $('#railMic').hidden = false } }
+  if (K.length && isLocal() && voice) setUI(UI, true);
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

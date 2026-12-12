@@ -9,7 +9,7 @@ createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   try {
     if (path.startsWith('/api/') && !path.includes('_')) {
-      const mod = await import(join(root, 'api', path.slice(5).replace(/[^a-z]/g, '') + '.js'));
+      const mod = await import(join(root, 'api', path.slice(5).replace(/[^a-z-]/g, '') + '.js'));
       return await mod.default(req, res);
     }
     const file = normalize(join(root, path === '/' ? 'index.html' : path));

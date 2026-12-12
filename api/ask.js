@@ -4,13 +4,18 @@ import { data, body, send, limited, llm } from './_lib.js';
 
 const LANGS = { en: 'English', ta: 'Tamil', hi: 'Hindi', te: 'Telugu', ml: 'Malayalam', kn: 'Kannada', bn: 'Bengali', mr: 'Marathi', gu: 'Gujarati', pa: 'Punjabi', od: 'Odia' };
 const ok = n => Number.isInteger(+n) && +n >= 1 && +n <= 1330;
+// If the person writes in an Indian script, answer in that language even when the menu says English.
+const SCRIPTS = [[/[\u0B80-\u0BFF]/, 'ta'], [/[\u0C00-\u0C7F]/, 'te'], [/[\u0C80-\u0CFF]/, 'kn'], [/[\u0D00-\u0D7F]/, 'ml'], [/[\u0980-\u09FF]/, 'bn'], [/[\u0A80-\u0AFF]/, 'gu'], [/[\u0A00-\u0A7F]/, 'pa'], [/[\u0B00-\u0B7F]/, 'od'], [/[\u0900-\u097F]/, 'hi']];
+const detect = t => { for (const [re, l] of SCRIPTS) if (re.test(t)) return l; return null };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return send(res, 405, { error: 'POST only' });
   if (limited(req, 'ask', 15)) return send(res, 429, { error: 'Too many questions in a minute. Please wait a moment.' });
   const b = await body(req);
   const situation = String(b.situation || '').trim().slice(0, 1000);
-  const language = LANGS[b.lang] || 'English';
+  let code = LANGS[b.lang] ? b.lang : 'en';
+  if (code === 'en') code = detect(String(b.situation || '')) || 'en';
+  const language = LANGS[code];
   if (situation.length < 3) return send(res, 400, { error: 'Please describe your situation.' });
   const { chapters, kurals } = data();
   try {
@@ -49,7 +54,7 @@ Reply with JSON only: {"primary":n,"related":[n,n],"value":"","application":"","
     return send(res, 200, {
       primary, related, chapters: chs, chapterEn: ch.en, chapterTa: ch.ta,
       value: `${name} (${ch.ta})`, application: clip(g.application, 1200), advice: clip(g.advice, 600), reflect: clip(g.reflect, 300),
-      safety: !!r1.json.safety, provider: r2.provider,
+      safety: !!r1.json.safety, provider: r2.provider, lang: code,
     });
   } catch (e) {
     console.error('[ask]', e.message);
